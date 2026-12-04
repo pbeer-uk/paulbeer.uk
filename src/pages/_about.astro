@@ -1,0 +1,149 @@
+---
+import { SITE, SOCIAL_LINKS } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildAboutSchema } from '../lib/schema';
+
+const pageTitle = `About — ${SITE.name}`;
+const pageDescription =
+  'Background and positioning of Paul Beer, Head of Technical SEO & MarTech — from web development and digital marketing to hands-on AI and search architecture.';
+const pageUrl = `${SITE.url}/about/`;
+const schema = buildAboutSchema(pageUrl, pageTitle, pageDescription);
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  ogType="profile"
+  schema={schema}
+>
+  <header class="page-header">
+    <div class="shell">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">About</li>
+        </ol>
+      </nav>
+      <p class="section-kicker">
+        <span class="section-kicker-num">01</span>
+        <span>Profile</span>
+      </p>
+      <h1>Paul Beer</h1>
+      <p class="page-lead">
+        Head of Technical SEO &amp; MarTech in the UK. I work at the intersection of search
+        engineering, marketing technology, and applied AI&mdash;bridging commercial strategy with
+        production-grade web architecture.
+      </p>
+    </div>
+  </header>
+
+  <section class="page-section">
+    <div class="shell">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">
+            <span class="section-kicker-num">02</span>
+            <span>Trajectory</span>
+          </p>
+          <h2>How I got here</h2>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-row">
+          <p class="timeline-stage">Stage 01 &middot; Foundations</p>
+          <div class="timeline-detail">
+            <h3>Web Development</h3>
+            <p>
+              Started on the engineering side&mdash;HTML, CSS, JavaScript, servers, and how browsers
+              actually parse, render, and cache documents. That grounding still shapes every audit
+              and architecture review I run.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-row">
+          <p class="timeline-stage">Stage 02 &middot; Growth</p>
+          <div class="timeline-detail">
+            <h3>Digital Marketing</h3>
+            <p>
+              Moved into acquisition, measurement, and marketing technology&mdash;connecting
+              engineering decisions to real commercial outcomes, analytics integrity, and sustainable
+              organic growth.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-row">
+          <p class="timeline-stage">Stage 03 &middot; Leadership</p>
+          <div class="timeline-detail">
+            <h3>Head of Technical SEO &amp; MarTech</h3>
+            <p>
+              Leading technical search strategy, site architecture, performance engineering, and
+              MarTech capability&mdash;with a strong hands-on focus on how AI changes search
+              discovery, workflows, and developer tooling.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="shell">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">
+            <span class="section-kicker-num">03</span>
+            <span>Colophon</span>
+          </p>
+          <h2>How this site is built</h2>
+        </div>
+      </div>
+
+      <div class="prose prose-compact">
+        <p>
+          <strong>paulbeer.uk</strong> is designed around Bauhaus and Ulm functionalism&mdash;calm
+          geometry, disciplined typography, and zero decorative clutter. Every piece of the stack
+          earns its place:
+        </p>
+        <ul>
+          <li>
+            <strong>Static Astro output</strong> deployed via GitHub to Cloudflare Pages with
+            consistent trailing-slash canonicals and zero client-side JavaScript by default.
+          </li>
+          <li>
+            <strong>Modern Vanilla CSS</strong> using cascade layers, native nesting, logical
+            properties, and native <code>light-dark()</code> colour-scheme support that respects
+            your operating system preference automatically.
+          </li>
+          <li>
+            <strong>Self-hosted variable typography</strong> (Inter and JetBrains Mono via
+            Fontsource) with a single preloaded Latin subset for zero third-party network hops.
+          </li>
+          <li>
+            <strong>Exemplary Technical SEO</strong>: connected Schema.org <code>@graph</code>{' '}
+            JSON-LD, XML sitemap, RSS feed, Open Graph metadata, and strict WCAG accessibility.
+          </li>
+        </ul>
+
+        {
+          SOCIAL_LINKS.length > 0 && (
+            <p>
+              Elsewhere:{' '}
+              {SOCIAL_LINKS.map((link, idx) => (
+                <>
+                  {idx > 0 && ' · '}
+                  <a href={link.href} rel="me noopener noreferrer">
+                    {link.label} ({link.handle})
+                  </a>
+                </>
+              ))}
+              .
+            </p>
+          )
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

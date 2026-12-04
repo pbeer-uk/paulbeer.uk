@@ -1,0 +1,15 @@
+---
+import { LAB_STATUS_LABELS } from '../lib/utils';
+
+export interface Props {
+  status: 'active' | 'shipped' | 'experiment' | 'archived';
+}
+
+const { status } = Astro.props;
+const label = LAB_STATUS_LABELS[status];
+---
+
+<span class="status-badge" data-status={status}>
+  <span class="status-glyph" aria-hidden="true"></span>
+  <span>{label}</span>
+</span>

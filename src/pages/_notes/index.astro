@@ -1,0 +1,87 @@
+---
+import { getCollection } from 'astro:content';
+import { SITE } from '../../data/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { buildCollectionSchema } from '../../lib/schema';
+import { estimateReadingTime, formatIsoDate } from '../../lib/utils';
+
+const notes = (await getCollection('notes', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+const pageTitle = `Notes — ${SITE.name}`;
+const pageDescription =
+  'Articles and technical field notes on Technical SEO, MarTech architecture, applied AI, and modern web performance by Paul Beer.';
+const pageUrl = `${SITE.url}/notes/`;
+
+const schema = buildCollectionSchema({
+  pageUrl,
+  sectionName: 'Notes',
+  title: pageTitle,
+  description: pageDescription,
+  items: notes.map((note) => ({
+    name: note.data.title,
+    url: `${SITE.url}/notes/${note.id}/`,
+    description: note.data.description,
+  })),
+});
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} schema={schema}>
+  <header class="page-header">
+    <div class="shell">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Notes</li>
+        </ol>
+      </nav>
+      <p class="section-kicker">
+        <span class="section-kicker-num">02</span>
+        <span>Writing &amp; Field Notes</span>
+      </p>
+      <h1>Notes</h1>
+      <p class="page-lead">
+        Longer-form notes on Technical SEO, MarTech systems, applied AI, and building fast, durable
+        websites. Subscribe via <a href="/rss.xml">RSS</a>.
+      </p>
+    </div>
+  </header>
+
+  <section class="page-section">
+    <div class="shell">
+      {
+        notes.length > 0 ? (
+          <ul class="index-list" role="list">
+            {notes.map((note) => {
+              const { minutes } = estimateReadingTime(note.body);
+              return (
+                <li class="index-item">
+                  <a href={`/notes/${note.id}/`} class="index-row">
+                    <time class="index-meta-left" datetime={note.data.pubDate.toISOString()}>
+                      {formatIsoDate(note.data.pubDate)}
+                    </time>
+                    <span class="index-body">
+                      <span class="index-title">{note.data.title}</span>
+                      <span class="index-summary">{note.data.description}</span>
+                      {note.data.tags.length > 0 && (
+                        <span class="index-tags">
+                          {note.data.tags.map((tag) => (
+                            <span class="tag">{tag}</span>
+                          ))}
+                        </span>
+                      )}
+                    </span>
+                    <span class="index-meta-right">{minutes} min read</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <p class="empty-state">First field notes are in progress.</p>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

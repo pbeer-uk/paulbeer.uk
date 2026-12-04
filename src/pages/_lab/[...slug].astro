@@ -1,0 +1,123 @@
+---
+import { getCollection, render } from 'astro:content';
+import StatusBadge from '../../components/StatusBadge.astro';
+import { SITE } from '../../data/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { buildLabProjectSchema } from '../../lib/schema';
+import { formatUkDate } from '../../lib/utils';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('lab', ({ data }) => !data.draft);
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+
+const pageTitle = `${project.data.title} — Lab — ${SITE.name}`;
+const pageUrl = `${SITE.url}/lab/${project.id}/`;
+const ogImagePath = project.data.ogImage ?? SITE.ogImage;
+const absoluteOgImage = new URL(ogImagePath, SITE.url).toString();
+
+const schema = buildLabProjectSchema({
+  pageUrl,
+  title: project.data.title,
+  description: project.data.description,
+  pubDate: project.data.pubDate,
+  updatedDate: project.data.updatedDate,
+  stack: project.data.stack,
+  repoUrl: project.data.repoUrl,
+  demoUrl: project.data.demoUrl,
+  ogImageUrl: absoluteOgImage,
+});
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={project.data.description}
+  ogImage={ogImagePath}
+  ogImageAlt={project.data.title}
+  schema={schema}
+>
+  <article>
+    <header class="article-header">
+      <div class="shell">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/">Home</a></li>
+            <li><a href="/lab/">Lab</a></li>
+            <li aria-current="page">{project.data.title}</li>
+          </ol>
+        </nav>
+
+        <h1>{project.data.title}</h1>
+        <p class="page-lead">{project.data.description}</p>
+
+        <div class="article-meta">
+          <StatusBadge status={project.data.status} />
+          <span aria-hidden="true">&middot;</span>
+          <time datetime={project.data.pubDate.toISOString()}>
+            {formatUkDate(project.data.pubDate)}
+          </time>
+          {
+            project.data.updatedDate && (
+              <>
+                <span aria-hidden="true">&middot;</span>
+                <span>
+                  Updated{' '}
+                  <time datetime={project.data.updatedDate.toISOString()}>
+                    {formatUkDate(project.data.updatedDate)}
+                  </time>
+                </span>
+              </>
+            )
+          }
+        </div>
+
+        {
+          project.data.stack.length > 0 && (
+            <div class="index-tags article-tags">
+              {project.data.stack.map((tech) => (
+                <span class="tag">{tech}</span>
+              ))}
+            </div>
+          )
+        }
+
+        {
+          (project.data.repoUrl || project.data.demoUrl) && (
+            <div class="article-links">
+              {project.data.repoUrl && (
+                <a
+                  href={project.data.repoUrl}
+                  class="action-link primary"
+                  rel="noopener noreferrer"
+                >
+                  Source repository &rarr;
+                </a>
+              )}
+              {project.data.demoUrl && (
+                <a href={project.data.demoUrl} class="action-link" rel="noopener noreferrer">
+                  Live site &rarr;
+                </a>
+              )}
+            </div>
+          )
+        }
+      </div>
+    </header>
+
+    <div class="shell">
+      <div class="prose">
+        <Content />
+        <hr />
+        <p>
+          <a href="/lab/" class="section-link">&larr; Back to all Lab entries</a>
+        </p>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

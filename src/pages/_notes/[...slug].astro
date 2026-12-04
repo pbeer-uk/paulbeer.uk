@@ -1,0 +1,113 @@
+---
+import { getCollection, render } from 'astro:content';
+import { SITE } from '../../data/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { buildNoteSchema } from '../../lib/schema';
+import { estimateReadingTime, formatUkDate } from '../../lib/utils';
+
+export async function getStaticPaths() {
+  const notes = await getCollection('notes', ({ data }) => !data.draft);
+  return notes.map((note) => ({
+    params: { slug: note.id },
+    props: { note },
+  }));
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+const { minutes, words } = estimateReadingTime(note.body);
+
+const pageTitle = `${note.data.title} — ${SITE.name}`;
+const pageUrl = `${SITE.url}/notes/${note.id}/`;
+const ogImagePath = note.data.ogImage ?? SITE.ogImage;
+const absoluteOgImage = new URL(ogImagePath, SITE.url).toString();
+
+const schema = buildNoteSchema({
+  pageUrl,
+  title: note.data.title,
+  description: note.data.description,
+  pubDate: note.data.pubDate,
+  updatedDate: note.data.updatedDate,
+  category: note.data.category,
+  tags: note.data.tags,
+  wordCount: words,
+  ogImageUrl: absoluteOgImage,
+});
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={note.data.description}
+  canonicalUrl={note.data.canonicalUrl}
+  ogType="article"
+  ogImage={ogImagePath}
+  ogImageAlt={note.data.title}
+  publishedTime={note.data.pubDate}
+  modifiedTime={note.data.updatedDate ?? note.data.pubDate}
+  section={note.data.category}
+  tags={note.data.tags}
+  schema={schema}
+>
+  <article>
+    <header class="article-header">
+      <div class="shell">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/">Home</a></li>
+            <li><a href="/notes/">Notes</a></li>
+            <li aria-current="page">{note.data.title}</li>
+          </ol>
+        </nav>
+
+        <p class="section-kicker">
+          <span class="section-kicker-num">&bull;</span>
+          <span>{note.data.category}</span>
+        </p>
+
+        <h1>{note.data.title}</h1>
+        <p class="page-lead">{note.data.description}</p>
+
+        <div class="article-meta">
+          <time datetime={note.data.pubDate.toISOString()}>
+            {formatUkDate(note.data.pubDate)}
+          </time>
+          {
+            note.data.updatedDate && (
+              <>
+                <span aria-hidden="true">&middot;</span>
+                <span>
+                  Updated{' '}
+                  <time datetime={note.data.updatedDate.toISOString()}>
+                    {formatUkDate(note.data.updatedDate)}
+                  </time>
+                </span>
+              </>
+            )
+          }
+          <span aria-hidden="true">&middot;</span>
+          <span>{minutes} min read</span>
+        </div>
+
+        {
+          note.data.tags.length > 0 && (
+            <div class="index-tags article-tags">
+              {note.data.tags.map((tag) => (
+                <span class="tag">{tag}</span>
+              ))}
+            </div>
+          )
+        }
+      </div>
+    </header>
+
+    <div class="shell">
+      <div class="prose">
+        <Content />
+        <hr />
+        <p>
+          <a href="/notes/" class="section-link">&larr; Back to all Notes</a>
+        </p>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

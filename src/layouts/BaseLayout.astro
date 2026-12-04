@@ -1,0 +1,33 @@
+---
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/components.css';
+
+import SeoHead, { type Props as SeoHeadProps } from '../components/SeoHead.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { SITE } from '../data/site';
+import { buildCanonicalUrl } from '../lib/utils';
+
+export interface Props extends Omit<SeoHeadProps, 'canonicalUrl'> {
+  canonicalUrl?: string;
+}
+
+const { canonicalUrl, ...seoProps } = Astro.props;
+const resolvedCanonical = buildCanonicalUrl(Astro.url.pathname, canonicalUrl);
+---
+
+<!doctype html>
+<html lang={SITE.locale}>
+  <head>
+    <SeoHead {...seoProps} canonicalUrl={resolvedCanonical} />
+  </head>
+  <body>
+    <SiteHeader />
+    <main id="main-content">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>

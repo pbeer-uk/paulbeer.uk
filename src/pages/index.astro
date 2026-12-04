@@ -1,0 +1,44 @@
+---
+import { SITE, SOCIAL_LINKS } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildHomeSchema } from '../lib/schema';
+
+const schema = buildHomeSchema(`${SITE.url}/`);
+---
+
+<BaseLayout
+  title={SITE.title}
+  description={SITE.description}
+  ogType="website"
+  schema={schema}
+>
+  <section class="holding">
+    <div class="shell holding-inner">
+      <p class="holding-status">
+        <span class="holding-bar" aria-hidden="true"></span>
+        <span>In progress</span>
+      </p>
+
+      <h1 class="holding-title">
+        Working notes and experiments in search, technology, and AI.
+      </h1>
+
+      <p class="holding-lead">
+        A new site is taking shape here. Experiments and notes will appear as they&rsquo;re ready.
+      </p>
+
+      <ul class="holding-links" role="list">
+        {
+          SOCIAL_LINKS.map((link) => (
+            <li>
+              <a href={link.href} rel="me noopener noreferrer">
+                <span>{link.label}</span>
+                <span class="holding-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

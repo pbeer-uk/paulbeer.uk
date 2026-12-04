@@ -1,0 +1,192 @@
+@layer reset, tokens, base, layout, components, utilities;
+
+@layer tokens {
+  :root {
+    /* Tier 1: Ulm / Bauhaus Material Primitives
+       Light: Junghans Max Bill matte enamel dial
+       Dark:  Lamy 2000 brushed Makrolon & stainless steel */
+    --raw-bg-light: #f6f5f0;
+    --raw-bg-dark: #141413;
+
+    --raw-surface-light: #eeece4;
+    --raw-surface-dark: #1c1c1a;
+
+    --raw-surface-raised-light: #faf9f5;
+    --raw-surface-raised-dark: #232320;
+
+    --raw-ink-light: #161614;
+    --raw-ink-dark: #edebe4;
+
+    --raw-ink-secondary-light: #4e4c47;
+    --raw-ink-secondary-dark: #aba89f;
+
+    --raw-ink-muted-light: #605d57;
+    --raw-ink-muted-dark: #949188;
+
+    --raw-border-subtle-light: #dad7ce;
+    --raw-border-subtle-dark: #2b2a26;
+
+    /* Interactive boundaries >= 3:1 contrast (WCAG 1.4.11) */
+    --raw-border-strong-light: #878379;
+    --raw-border-strong-dark: #6a675e;
+
+    /* Bauhaus Cobalt / Prussian Blue accent (> 7:1 WCAG AAA on canvas in both modes) */
+    --raw-accent-light: #1d4e89;
+    --raw-accent-dark: #6ca3e8;
+
+    --raw-accent-subtle-light: #e2eaf3;
+    --raw-accent-subtle-dark: #192536;
+
+    --raw-selection-bg-light: #161614;
+    --raw-selection-ink-light: #f6f5f0;
+    --raw-selection-bg-dark: #edebe4;
+    --raw-selection-ink-dark: #141413;
+
+    --raw-scrollbar-thumb-light: #8e8a80;
+    --raw-scrollbar-thumb-dark: #6b685f;
+    --raw-scrollbar-track-light: #eeece4;
+    --raw-scrollbar-track-dark: #141413;
+
+    /* Tier 2: Semantic Design Tokens (light default + prefers-color-scheme fallback) */
+    --color-bg: var(--raw-bg-light);
+    --color-surface: var(--raw-surface-light);
+    --color-surface-raised: var(--raw-surface-raised-light);
+    --color-ink: var(--raw-ink-light);
+    --color-ink-secondary: var(--raw-ink-secondary-light);
+    --color-ink-muted: var(--raw-ink-muted-light);
+    --color-border-subtle: var(--raw-border-subtle-light);
+    --color-border-strong: var(--raw-border-strong-light);
+    --color-accent: var(--raw-accent-light);
+    --color-accent-subtle: var(--raw-accent-subtle-light);
+    --color-selection-bg: var(--raw-selection-bg-light);
+    --color-selection-ink: var(--raw-selection-ink-light);
+    --color-scrollbar-thumb: var(--raw-scrollbar-thumb-light);
+    --color-scrollbar-track: var(--raw-scrollbar-track-light);
+
+    @media (prefers-color-scheme: dark) {
+      --color-bg: var(--raw-bg-dark);
+      --color-surface: var(--raw-surface-dark);
+      --color-surface-raised: var(--raw-surface-raised-dark);
+      --color-ink: var(--raw-ink-dark);
+      --color-ink-secondary: var(--raw-ink-secondary-dark);
+      --color-ink-muted: var(--raw-ink-muted-dark);
+      --color-border-subtle: var(--raw-border-subtle-dark);
+      --color-border-strong: var(--raw-border-strong-dark);
+      --color-accent: var(--raw-accent-dark);
+      --color-accent-subtle: var(--raw-accent-subtle-dark);
+      --color-selection-bg: var(--raw-selection-bg-dark);
+      --color-selection-ink: var(--raw-selection-ink-dark);
+      --color-scrollbar-thumb: var(--raw-scrollbar-thumb-dark);
+      --color-scrollbar-track: var(--raw-scrollbar-track-dark);
+    }
+
+    /* Progressive enhancement via CSS light-dark() */
+    @supports (color: light-dark(white, black)) {
+      --color-bg: light-dark(var(--raw-bg-light), var(--raw-bg-dark));
+      --color-surface: light-dark(var(--raw-surface-light), var(--raw-surface-dark));
+      --color-surface-raised: light-dark(
+        var(--raw-surface-raised-light),
+        var(--raw-surface-raised-dark)
+      );
+      --color-ink: light-dark(var(--raw-ink-light), var(--raw-ink-dark));
+      --color-ink-secondary: light-dark(
+        var(--raw-ink-secondary-light),
+        var(--raw-ink-secondary-dark)
+      );
+      --color-ink-muted: light-dark(var(--raw-ink-muted-light), var(--raw-ink-muted-dark));
+      --color-border-subtle: light-dark(
+        var(--raw-border-subtle-light),
+        var(--raw-border-subtle-dark)
+      );
+      --color-border-strong: light-dark(
+        var(--raw-border-strong-light),
+        var(--raw-border-strong-dark)
+      );
+      --color-accent: light-dark(var(--raw-accent-light), var(--raw-accent-dark));
+      --color-accent-subtle: light-dark(
+        var(--raw-accent-subtle-light),
+        var(--raw-accent-subtle-dark)
+      );
+      --color-selection-bg: light-dark(var(--raw-selection-bg-light), var(--raw-selection-bg-dark));
+      --color-selection-ink: light-dark(
+        var(--raw-selection-ink-light),
+        var(--raw-selection-ink-dark)
+      );
+      --color-scrollbar-thumb: light-dark(
+        var(--raw-scrollbar-thumb-light),
+        var(--raw-scrollbar-thumb-dark)
+      );
+      --color-scrollbar-track: light-dark(
+        var(--raw-scrollbar-track-light),
+        var(--raw-scrollbar-track-dark)
+      );
+    }
+
+    /* Native browser UI adaptation */
+    color-scheme: light dark;
+    accent-color: var(--color-accent);
+    scrollbar-color: var(--color-scrollbar-thumb) var(--color-scrollbar-track);
+
+    /* Typography */
+    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+    /* Type scale (clamp max <= 2.5x min for WCAG 1.4.4 zoom conformance) */
+    --text-xs: 0.8125rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-md: 1.125rem;
+    --text-lg: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+    --text-xl: clamp(1.625rem, 1.35rem + 1.1vw, 2.25rem);
+    --text-2xl: clamp(2rem, 1.55rem + 1.9vw, 3.125rem);
+
+    --leading-tight: 1.14;
+    --leading-snug: 1.32;
+    --leading-normal: 1.62;
+    --leading-relaxed: 1.72;
+
+    --tracking-tight: -0.025em;
+    --tracking-snug: -0.014em;
+    --tracking-mono: 0.02em;
+
+    /* Proportional Swiss / Ulm spacing scale (base 4px / 0.25rem) */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+    --space-8: 4.5rem;
+    --space-9: 6rem;
+
+    /* Layout measures */
+    --measure-page: 56rem;
+    --measure-prose: 65ch;
+    --gutter-inline: clamp(1.25rem, 4vw, 2.5rem);
+
+    /* Geometry — functional precision, minimal radius */
+    --radius-sm: 2px;
+    --radius-md: 4px;
+    --radius-pill: 999px;
+
+    /* Subtle motion */
+    --duration-fast: 140ms;
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  @media (forced-colors: active) {
+    :root {
+      --color-bg: Canvas;
+      --color-surface: Canvas;
+      --color-surface-raised: Canvas;
+      --color-ink: CanvasText;
+      --color-ink-secondary: CanvasText;
+      --color-ink-muted: GrayText;
+      --color-border-subtle: CanvasText;
+      --color-border-strong: CanvasText;
+      --color-accent: LinkText;
+      --color-accent-subtle: Canvas;
+    }
+  }
+}

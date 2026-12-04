@@ -1,0 +1,94 @@
+---
+import { getCollection } from 'astro:content';
+import StatusBadge from '../../components/StatusBadge.astro';
+import { SITE } from '../../data/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { buildCollectionSchema } from '../../lib/schema';
+import { formatIndex } from '../../lib/utils';
+
+const projects = (await getCollection('lab', ({ data }) => !data.draft)).sort((a, b) => {
+  const orderA = a.data.order ?? Number.MAX_SAFE_INTEGER;
+  const orderB = b.data.order ?? Number.MAX_SAFE_INTEGER;
+  if (orderA !== orderB) return orderA - orderB;
+  return b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
+});
+
+const pageTitle = `Lab — ${SITE.name}`;
+const pageDescription =
+  'Open AI lab and technical web experiments by Paul Beer — prototypes, validators, telemetry studies, and search engineering tools.';
+const pageUrl = `${SITE.url}/lab/`;
+
+const schema = buildCollectionSchema({
+  pageUrl,
+  sectionName: 'Lab',
+  title: pageTitle,
+  description: pageDescription,
+  items: projects.map((project) => ({
+    name: project.data.title,
+    url: `${SITE.url}/lab/${project.id}/`,
+    description: project.data.description,
+  })),
+});
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} schema={schema}>
+  <header class="page-header">
+    <div class="shell">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Lab</li>
+        </ol>
+      </nav>
+      <p class="section-kicker">
+        <span class="section-kicker-num">01</span>
+        <span>Open AI &amp; Web Lab</span>
+      </p>
+      <h1>Lab</h1>
+      <p class="page-lead">
+        Hands-on builds, technical SEO tooling, and AI prototypes. Each entry documents the
+        hypothesis, architecture, and what held up in practice.
+      </p>
+      <div class="article-meta">
+        <StatusBadge status="active" />
+        <StatusBadge status="shipped" />
+        <StatusBadge status="experiment" />
+        <StatusBadge status="archived" />
+      </div>
+    </div>
+  </header>
+
+  <section class="page-section">
+    <div class="shell">
+      {
+        projects.length > 0 ? (
+          <ol class="index-list" role="list">
+            {projects.map((project, index) => (
+              <li class="index-item">
+                <a href={`/lab/${project.id}/`} class="index-row">
+                  <span class="index-meta-left">{formatIndex(index)}</span>
+                  <span class="index-body">
+                    <span class="index-title">{project.data.title}</span>
+                    <span class="index-summary">{project.data.description}</span>
+                    {project.data.stack.length > 0 && (
+                      <span class="index-tags">
+                        {project.data.stack.map((tech) => (
+                          <span class="tag">{tech}</span>
+                        ))}
+                      </span>
+                    )}
+                  </span>
+                  <span class="index-meta-right">
+                    <StatusBadge status={project.data.status} />
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p class="empty-state">First lab entries are in progress.</p>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

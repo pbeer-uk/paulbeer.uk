@@ -1,0 +1,63 @@
+---
+import { NAV_ITEMS, SITE } from '../data/site';
+
+const currentPath = Astro.url.pathname;
+
+function isCurrentSection(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath === href || currentPath.startsWith(href);
+}
+---
+
+<header class="site-header">
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+  <div class="shell site-header-inner">
+    <a
+      href="/"
+      class="brand"
+      aria-current={currentPath === '/' ? 'page' : undefined}
+      aria-label={`${SITE.name} — Home`}
+    >
+      <svg
+        class="brand-mark-geo"
+        viewBox="0 0 32 32"
+        width="24"
+        height="24"
+        aria-hidden="true"
+      >
+        <rect x="2" y="4" width="4" height="24" fill="var(--color-accent)" />
+        <text
+          x="9.5"
+          y="21.5"
+          font-family="Inter Variable, ui-sans-serif, system-ui, sans-serif"
+          font-size="16"
+          font-weight="600"
+          letter-spacing="-0.6"
+          fill="currentColor"
+        >
+          pb
+        </text>
+      </svg>
+      <span class="brand-wordmark">{SITE.wordmark}</span>
+    </a>
+
+    {
+      !SITE.holdingMode && (
+        <nav class="site-nav" aria-label="Primary">
+          <ul>
+            {NAV_ITEMS.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={isCurrentSection(item.href) ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+  </div>
+</header>

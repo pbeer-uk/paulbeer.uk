@@ -1,0 +1,35 @@
+---
+import { SITE } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title={`Not found — ${SITE.name}`}
+  description="The requested page could not be found."
+  noindex={true}
+>
+  <section class="holding">
+    <div class="shell holding-inner">
+      <p class="section-kicker">
+        <span class="section-kicker-num">404</span>
+        <span>Not found</span>
+      </p>
+      <h1 class="holding-title">This page doesn&rsquo;t exist.</h1>
+      <p class="holding-lead">
+        The address you requested isn&rsquo;t available on paulbeer.uk.
+      </p>
+      <div class="hero-actions">
+        <a href="/" class="action-link primary">Return home &rarr;</a>
+        {
+          !SITE.holdingMode && (
+            <>
+              <a href="/lab/" class="action-link">Lab</a>
+              <a href="/notes/" class="action-link">Notes</a>
+              <a href="/about/" class="action-link">About</a>
+            </>
+          )
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

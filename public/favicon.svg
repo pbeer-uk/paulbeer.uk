@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <style>
+    .bg { fill: #F6F5F0; }
+    .frame { stroke: #878379; fill: none; }
+    .bar { fill: #1D4E89; }
+    .ink { fill: #161614; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #141413; }
+      .frame { stroke: #6A675E; }
+      .bar { fill: #6CA3E8; }
+      .ink { fill: #EDEBE4; }
+    }
+  </style>
+  <rect class="bg" width="32" height="32" />
+  <rect class="frame" x="0.75" y="0.75" width="30.5" height="30.5" stroke-width="1.5" />
+  <rect class="bar" x="0.75" y="0.75" width="5.5" height="30.5" />
+  <text class="ink" x="9.25" y="21.25" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="14.5" font-weight="600" letter-spacing="-0.6">pb</text>
+</svg>
