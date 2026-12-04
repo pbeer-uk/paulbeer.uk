@@ -1,6 +1,14 @@
 {
   "name": "paulbeer-uk",
   "compatibility_date": "2026-12-03",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "paulbeer.uk",
+      "custom_domain": true
+    }
+  ],
   "assets": {
     "directory": "./dist",
     "html_handling": "force-trailing-slash",
