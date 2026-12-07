@@ -2,7 +2,7 @@
 
 Personal site of **Paul Beer** — working notes and experiments in search, technology, and AI.
 
-Built with [Astro](https://astro.build), portable Markdown/MDX content collections, and modern Vanilla CSS. Deployed to Cloudflare Pages from `pbeer-uk/paulbeer.uk`.
+Built with [Astro](https://astro.build), portable Markdown/MDX content collections, and modern Vanilla CSS. Deployed to Cloudflare Workers Static Assets from `pbeer-uk/paulbeer.uk`.
 
 ## Local setup
 
@@ -25,10 +25,10 @@ Currently publishing the holding home page (`/` and `/404.html`). The `About`, `
 - **Lab / Projects**: `src/content/lab/<slug>.md`
 - **Site config & `sameAs` links**: `src/data/site.ts` (set `holdingMode: false` and remove leading `_` prefixes under `src/pages/` when launching sections)
 
-## Cloudflare Pages deployment
+## Cloudflare Workers Static Assets deployment
 
-- **Framework preset**: `Astro`
+- **Configuration**: `wrangler.jsonc` (serves static assets from `./dist` with `force-trailing-slash` and `404-page` handling; `workers.dev` and preview URLs disabled, custom domain `paulbeer.uk`)
 - **Build command**: `npm run build`
-- **Build output directory**: `dist`
+- **Deploy command**: `npx wrangler deploy`
 - **Node version**: `22+` (`.node-version` is set to `22`)
-- `public/_headers` (including `X-Robots-Tag: noindex` on `*.pages.dev`), `public/_redirects`, `robots.txt`, `/sitemap-index.xml`, and `/404.html` are emitted to `dist/` automatically.
+- `public/_headers` (security, caching, and defensive `X-Robots-Tag: noindex` on `*.workers.dev`), `public/_redirects`, `robots.txt`, `/sitemap-index.xml`, and `/404.html` are emitted to `dist/` automatically.

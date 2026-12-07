@@ -8,6 +8,10 @@ astro dev --background
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
+## Brand
+
+Visual brand & tokens: follow the `paulbeer-brand` skill, and remind me to sync it whenever `src/styles/tokens.css` or the `pb` mark changes.
+
 ## Documentation
 
 Full documentation: https://docs.astro.build

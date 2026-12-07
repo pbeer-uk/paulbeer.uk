@@ -1,3 +1,4 @@
+/* Canonical brand tokens — keep synced with the paulbeer-brand skill when changed. */
 @layer reset, tokens, base, layout, components, utilities;
 
 @layer tokens {
