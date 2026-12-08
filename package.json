@@ -9,7 +9,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "indexnow": "node scripts/indexnow-ping.mjs",
+    "indexnow:dry": "node scripts/indexnow-ping.mjs --dry-run"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",

@@ -3,9 +3,9 @@ import { SITE, SOCIAL_LINKS } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { buildAboutSchema } from '../lib/schema';
 
-const pageTitle = `About — ${SITE.name}`;
+const pageTitle = `About - ${SITE.name}`;
 const pageDescription =
-  'Background and positioning of Paul Beer, Head of Technical SEO & MarTech — from web development and digital marketing to hands-on AI and search architecture.';
+  'Background on Paul Beer, Head of Technical SEO & MarTech - from web development and digital marketing to applied AI and search architecture.';
 const pageUrl = `${SITE.url}/about/`;
 const schema = buildAboutSchema(pageUrl, pageTitle, pageDescription);
 ---
@@ -28,11 +28,10 @@ const schema = buildAboutSchema(pageUrl, pageTitle, pageDescription);
         <span class="section-kicker-num">01</span>
         <span>Profile</span>
       </p>
-      <h1>Paul Beer</h1>
+      <h1>About</h1>
       <p class="page-lead">
-        Head of Technical SEO &amp; MarTech in the UK. I work at the intersection of search
-        engineering, marketing technology, and applied AI&mdash;bridging commercial strategy with
-        production-grade web architecture.
+        I&rsquo;m Paul, Head of Technical SEO &amp; MarTech in the UK. This site is a small space
+        for working notes, AI experiments, and web side projects.
       </p>
     </div>
   </header>
@@ -43,7 +42,7 @@ const schema = buildAboutSchema(pageUrl, pageTitle, pageDescription);
         <div>
           <p class="section-kicker">
             <span class="section-kicker-num">02</span>
-            <span>Trajectory</span>
+            <span>Background</span>
           </p>
           <h2>How I got here</h2>
         </div>
@@ -55,9 +54,9 @@ const schema = buildAboutSchema(pageUrl, pageTitle, pageDescription);
           <div class="timeline-detail">
             <h3>Web Development</h3>
             <p>
-              Started on the engineering side&mdash;HTML, CSS, JavaScript, servers, and how browsers
-              actually parse, render, and cache documents. That grounding still shapes every audit
-              and architecture review I run.
+              My background is in web development - HTML, CSS, JavaScript, servers, and how
+              browsers parse, render, and cache pages. Having built sites from scratch makes it
+              much easier to diagnose technical search issues and architecture trade-offs.
             </p>
           </div>
         </div>
@@ -67,9 +66,9 @@ const schema = buildAboutSchema(pageUrl, pageTitle, pageDescription);
           <div class="timeline-detail">
             <h3>Digital Marketing</h3>
             <p>
-              Moved into acquisition, measurement, and marketing technology&mdash;connecting
-              engineering decisions to real commercial outcomes, analytics integrity, and sustainable
-              organic growth.
+              From development I moved into acquisition, measurement, and marketing technology -
+              linking engineering work directly to commercial outcomes, clean analytics, and
+              long-term organic growth.
             </p>
           </div>
         </div>
@@ -79,9 +78,8 @@ const schema = buildAboutSchema(pageUrl, pageTitle, pageDescription);
           <div class="timeline-detail">
             <h3>Head of Technical SEO &amp; MarTech</h3>
             <p>
-              Leading technical search strategy, site architecture, performance engineering, and
-              MarTech capability&mdash;with a strong hands-on focus on how AI changes search
-              discovery, workflows, and developer tooling.
+              Today I lead technical search strategy, site architecture, and MarTech capability,
+              spending a lot of time hands-on with AI tooling and how search discovery is changing.
             </p>
           </div>
         </div>
@@ -103,27 +101,25 @@ const schema = buildAboutSchema(pageUrl, pageTitle, pageDescription);
 
       <div class="prose prose-compact">
         <p>
-          <strong>paulbeer.uk</strong> is designed around Bauhaus and Ulm functionalism&mdash;calm
-          geometry, disciplined typography, and zero decorative clutter. Every piece of the stack
-          earns its place:
+          <strong>paulbeer.uk</strong> is built as a small, static site with plain files and
+          minimal moving parts:
         </p>
         <ul>
           <li>
-            <strong>Static Astro output</strong> deployed via GitHub to Cloudflare Pages with
-            consistent trailing-slash canonicals and zero client-side JavaScript by default.
+            <strong>Astro static output</strong> hosted on Cloudflare Workers Static Assets with
+            trailing-slash canonical URLs and plain Markdown/MDX content files.
           </li>
           <li>
-            <strong>Modern Vanilla CSS</strong> using cascade layers, native nesting, logical
-            properties, and native <code>light-dark()</code> colour-scheme support that respects
-            your operating system preference automatically.
+            <strong>Vanilla CSS</strong> using cascade layers, native nesting, logical properties,
+            and <code>light-dark()</code> colour-scheme support that follows your OS setting.
           </li>
           <li>
-            <strong>Self-hosted variable typography</strong> (Inter and JetBrains Mono via
-            Fontsource) with a single preloaded Latin subset for zero third-party network hops.
+            <strong>Self-hosted variable fonts</strong> (Inter and JetBrains Mono via Fontsource)
+            with a preloaded Latin subset and no external font requests.
           </li>
           <li>
-            <strong>Exemplary Technical SEO</strong>: connected Schema.org <code>@graph</code>{' '}
-            JSON-LD, XML sitemap, RSS feed, Open Graph metadata, and strict WCAG accessibility.
+            <strong>Structured metadata</strong>: connected Schema.org <code>@graph</code> JSON-LD,
+            an XML sitemap with frontmatter dates, and a full-text RSS feed.
           </li>
         </ul>
 

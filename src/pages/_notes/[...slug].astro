@@ -17,7 +17,7 @@ const { note } = Astro.props;
 const { Content } = await render(note);
 const { minutes, words } = estimateReadingTime(note.body);
 
-const pageTitle = `${note.data.title} — ${SITE.name}`;
+const pageTitle = `${note.data.title} - ${SITE.name}`;
 const pageUrl = `${SITE.url}/notes/${note.id}/`;
 const ogImagePath = note.data.ogImage ?? SITE.ogImage;
 const absoluteOgImage = new URL(ogImagePath, SITE.url).toString();
@@ -32,6 +32,7 @@ const schema = buildNoteSchema({
   tags: note.data.tags,
   wordCount: words,
   ogImageUrl: absoluteOgImage,
+  isDefaultOgImage: !note.data.ogImage,
 });
 ---
 
@@ -41,24 +42,29 @@ const schema = buildNoteSchema({
   canonicalUrl={note.data.canonicalUrl}
   ogType="article"
   ogImage={ogImagePath}
-  ogImageAlt={note.data.title}
+  ogImageAlt={note.data.ogImageAlt ?? note.data.title}
   publishedTime={note.data.pubDate}
   modifiedTime={note.data.updatedDate ?? note.data.pubDate}
   section={note.data.category}
   tags={note.data.tags}
+  markdownUrl={`/notes/${note.id}.md`}
   schema={schema}
 >
+  <div class="article-breadcrumb">
+    <div class="shell">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/notes/">Notes</a></li>
+          <li aria-current="page">{note.data.title}</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
   <article>
     <header class="article-header">
       <div class="shell">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <ol>
-            <li><a href="/">Home</a></li>
-            <li><a href="/notes/">Notes</a></li>
-            <li aria-current="page">{note.data.title}</li>
-          </ol>
-        </nav>
-
         <p class="section-kicker">
           <span class="section-kicker-num">&bull;</span>
           <span>{note.data.category}</span>
@@ -68,6 +74,8 @@ const schema = buildNoteSchema({
         <p class="page-lead">{note.data.description}</p>
 
         <div class="article-meta">
+          <a href="/about/" rel="author" class="article-author">{SITE.author.name}</a>
+          <span aria-hidden="true">&middot;</span>
           <time datetime={note.data.pubDate.toISOString()}>
             {formatUkDate(note.data.pubDate)}
           </time>
@@ -103,11 +111,15 @@ const schema = buildNoteSchema({
     <div class="shell">
       <div class="prose">
         <Content />
-        <hr />
-        <p>
-          <a href="/notes/" class="section-link">&larr; Back to all Notes</a>
-        </p>
       </div>
     </div>
   </article>
+
+  <nav class="article-back" aria-label="Section navigation">
+    <div class="shell">
+      <div class="article-back-inner">
+        <a href="/notes/" class="section-link">&larr; Back to all Notes</a>
+      </div>
+    </div>
+  </nav>
 </BaseLayout>

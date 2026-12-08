@@ -22,3 +22,12 @@ https://:worker.:account.workers.dev/*
 
 /favicon.ico
   Cache-Control: public, max-age=604800
+
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+
+/notes/*.md
+  Content-Type: text/markdown; charset=utf-8
+
+/lab/*.md
+  Content-Type: text/markdown; charset=utf-8

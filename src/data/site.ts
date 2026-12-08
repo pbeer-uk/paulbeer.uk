@@ -33,7 +33,7 @@ export const SITE = {
     ],
   },
   ogImage: '/og-default.png',
-  ogImageAlt: 'Paul Beer — paulbeer.uk',
+  ogImageAlt: 'Paul Beer - paulbeer.uk',
 } as const;
 
 export const NAV_ITEMS: readonly NavItem[] = [

@@ -14,13 +14,23 @@ export interface SchemaCollectionItem {
   description?: string;
 }
 
+function imageObjectNode(url: string, isDefaultOg = false): Record<string, unknown> {
+  return {
+    '@type': 'ImageObject',
+    url,
+    ...(isDefaultOg ? { width: 1200, height: 630 } : {}),
+  };
+}
+
 export function personNode(): Record<string, unknown> {
   return {
     '@type': 'Person',
     '@id': PERSON_ID,
     name: SITE.author.name,
     url: `${SITE.url}/`,
+    jobTitle: SITE.author.role,
     description: SITE.author.bio,
+    knowsAbout: [...SITE.author.knowsAbout],
     ...(SOCIAL_LINKS.length > 0 ? { sameAs: SOCIAL_LINKS.map((link) => link.href) } : {}),
   };
 }
@@ -157,9 +167,20 @@ export function buildNoteSchema(options: {
   tags: string[];
   wordCount: number;
   ogImageUrl: string;
+  isDefaultOgImage?: boolean;
 }): Record<string, unknown> {
-  const { pageUrl, title, description, pubDate, updatedDate, category, tags, wordCount, ogImageUrl } =
-    options;
+  const {
+    pageUrl,
+    title,
+    description,
+    pubDate,
+    updatedDate,
+    category,
+    tags,
+    wordCount,
+    ogImageUrl,
+    isDefaultOgImage = false,
+  } = options;
   const articleId = `${pageUrl}#article`;
 
   return {
@@ -193,7 +214,7 @@ export function buildNoteSchema(options: {
         description,
         url: pageUrl,
         mainEntityOfPage: { '@id': `${pageUrl}#webpage` },
-        image: ogImageUrl,
+        image: imageObjectNode(ogImageUrl, isDefaultOgImage),
         datePublished: pubDate.toISOString(),
         dateModified: (updatedDate ?? pubDate).toISOString(),
         articleSection: category,
@@ -216,12 +237,54 @@ export function buildLabProjectSchema(options: {
   stack: string[];
   repoUrl?: string;
   demoUrl?: string;
+  applicationCategory?: string;
   ogImageUrl: string;
+  isDefaultOgImage?: boolean;
 }): Record<string, unknown> {
-  const { pageUrl, title, description, pubDate, updatedDate, stack, repoUrl, demoUrl, ogImageUrl } =
-    options;
+  const {
+    pageUrl,
+    title,
+    description,
+    pubDate,
+    updatedDate,
+    stack,
+    repoUrl,
+    demoUrl,
+    applicationCategory,
+    ogImageUrl,
+    isDefaultOgImage = false,
+  } = options;
   const workId = `${pageUrl}#project`;
-  const isCodeProject = Boolean(repoUrl);
+  const isWebApp = Boolean(demoUrl);
+  const isCodeProject = !isWebApp && Boolean(repoUrl);
+
+  const projectNode: Record<string, unknown> = {
+    '@type': isWebApp ? 'WebApplication' : isCodeProject ? 'SoftwareSourceCode' : 'CreativeWork',
+    '@id': workId,
+    name: title,
+    description,
+    url: demoUrl ?? pageUrl,
+    mainEntityOfPage: { '@id': `${pageUrl}#webpage` },
+    image: imageObjectNode(ogImageUrl, isDefaultOgImage),
+    datePublished: pubDate.toISOString(),
+    dateModified: (updatedDate ?? pubDate).toISOString(),
+    inLanguage: SITE.locale,
+    author: { '@id': PERSON_ID },
+    creator: { '@id': PERSON_ID },
+    ...(isWebApp
+      ? {
+          applicationCategory: applicationCategory ?? 'UtilitiesApplication',
+          operatingSystem: 'Web Browser',
+          isAccessibleForFree: true,
+        }
+      : {}),
+    ...(repoUrl ? { codeRepository: repoUrl } : {}),
+    ...(stack.length > 0
+      ? isCodeProject
+        ? { programmingLanguage: stack }
+        : { keywords: stack.join(', ') }
+      : {}),
+  };
 
   return {
     '@context': 'https://schema.org',
@@ -247,26 +310,7 @@ export function buildLabProjectSchema(options: {
         breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
         mainEntity: { '@id': workId },
       },
-      {
-        '@type': isCodeProject ? 'SoftwareSourceCode' : 'CreativeWork',
-        '@id': workId,
-        name: title,
-        description,
-        url: demoUrl ?? pageUrl,
-        mainEntityOfPage: { '@id': `${pageUrl}#webpage` },
-        image: ogImageUrl,
-        datePublished: pubDate.toISOString(),
-        dateModified: (updatedDate ?? pubDate).toISOString(),
-        inLanguage: SITE.locale,
-        author: { '@id': PERSON_ID },
-        creator: { '@id': PERSON_ID },
-        ...(repoUrl ? { codeRepository: repoUrl } : {}),
-        ...(stack.length > 0
-          ? isCodeProject
-            ? { programmingLanguage: stack }
-            : { keywords: stack.join(', ') }
-          : {}),
-      },
+      projectNode,
     ],
   };
 }

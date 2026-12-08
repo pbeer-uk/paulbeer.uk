@@ -13,9 +13,9 @@ const projects = (await getCollection('lab', ({ data }) => !data.draft)).sort((a
   return b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
 });
 
-const pageTitle = `Lab — ${SITE.name}`;
+const pageTitle = `Lab - ${SITE.name}`;
 const pageDescription =
-  'Open AI lab and technical web experiments by Paul Beer — prototypes, validators, telemetry studies, and search engineering tools.';
+  'Hands-on AI prototypes, web experiments, and side projects - with notes on how each one was built and what held up in practice.';
 const pageUrl = `${SITE.url}/lab/`;
 
 const schema = buildCollectionSchema({
@@ -46,8 +46,8 @@ const schema = buildCollectionSchema({
       </p>
       <h1>Lab</h1>
       <p class="page-lead">
-        Hands-on builds, technical SEO tooling, and AI prototypes. Each entry documents the
-        hypothesis, architecture, and what held up in practice.
+        Hands-on AI prototypes, web experiments, and side projects. Each entry covers what it does,
+        how it was built, and what held up in practice.
       </p>
       <div class="article-meta">
         <StatusBadge status="active" />

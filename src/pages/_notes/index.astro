@@ -9,9 +9,9 @@ const notes = (await getCollection('notes', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 
-const pageTitle = `Notes — ${SITE.name}`;
+const pageTitle = `Notes - ${SITE.name}`;
 const pageDescription =
-  'Articles and technical field notes on Technical SEO, MarTech architecture, applied AI, and modern web performance by Paul Beer.';
+  'Working notes on building with AI, modern web architecture, and search engineering.';
 const pageUrl = `${SITE.url}/notes/`;
 
 const schema = buildCollectionSchema({
@@ -42,8 +42,8 @@ const schema = buildCollectionSchema({
       </p>
       <h1>Notes</h1>
       <p class="page-lead">
-        Longer-form notes on Technical SEO, MarTech systems, applied AI, and building fast, durable
-        websites. Subscribe via <a href="/rss.xml">RSS</a>.
+        Working notes on building with AI, modern web experiments, and search engineering.
+        Subscribe via <a href="/rss.xml">RSS</a>.
       </p>
     </div>
   </header>

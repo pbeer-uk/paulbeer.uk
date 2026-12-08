@@ -14,6 +14,7 @@ const notes = defineCollection({
     draft: z.boolean().default(false),
     canonicalUrl: z.string().url().optional(),
     ogImage: z.string().optional(),
+    ogImageAlt: z.string().optional(),
   }),
 });
 
@@ -28,10 +29,13 @@ const lab = defineCollection({
     stack: z.array(z.string()).default([]),
     repoUrl: z.string().url().optional(),
     demoUrl: z.string().url().optional(),
+    applicationCategory: z.string().optional(),
     featured: z.boolean().default(false),
     order: z.number().optional(),
     draft: z.boolean().default(false),
+    canonicalUrl: z.string().url().optional(),
     ogImage: z.string().optional(),
+    ogImageAlt: z.string().optional(),
   }),
 });
 

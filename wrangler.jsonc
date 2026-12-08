@@ -1,5 +1,6 @@
 {
   "name": "paulbeer-uk",
+  "main": "./src/worker.ts",
   "compatibility_date": "2026-12-03",
   "workers_dev": false,
   "preview_urls": false,
@@ -11,7 +12,9 @@
   ],
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "html_handling": "force-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/", "/notes/*", "/lab/*", "!/notes/*.md", "!/lab/*.md"]
   }
 }

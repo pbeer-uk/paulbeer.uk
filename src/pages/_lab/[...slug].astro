@@ -17,7 +17,7 @@ export async function getStaticPaths() {
 const { project } = Astro.props;
 const { Content } = await render(project);
 
-const pageTitle = `${project.data.title} — Lab — ${SITE.name}`;
+const pageTitle = `${project.data.title} - Lab - ${SITE.name}`;
 const pageUrl = `${SITE.url}/lab/${project.id}/`;
 const ogImagePath = project.data.ogImage ?? SITE.ogImage;
 const absoluteOgImage = new URL(ogImagePath, SITE.url).toString();
@@ -31,33 +31,48 @@ const schema = buildLabProjectSchema({
   stack: project.data.stack,
   repoUrl: project.data.repoUrl,
   demoUrl: project.data.demoUrl,
+  applicationCategory: project.data.applicationCategory,
   ogImageUrl: absoluteOgImage,
+  isDefaultOgImage: !project.data.ogImage,
 });
 ---
 
 <BaseLayout
   title={pageTitle}
   description={project.data.description}
+  canonicalUrl={project.data.canonicalUrl}
+  ogType="article"
   ogImage={ogImagePath}
-  ogImageAlt={project.data.title}
+  ogImageAlt={project.data.ogImageAlt ?? project.data.title}
+  publishedTime={project.data.pubDate}
+  modifiedTime={project.data.updatedDate ?? project.data.pubDate}
+  section="Lab"
+  tags={project.data.stack}
+  markdownUrl={`/lab/${project.id}.md`}
   schema={schema}
 >
+  <div class="article-breadcrumb">
+    <div class="shell">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/lab/">Lab</a></li>
+          <li aria-current="page">{project.data.title}</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
   <article>
     <header class="article-header">
       <div class="shell">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <ol>
-            <li><a href="/">Home</a></li>
-            <li><a href="/lab/">Lab</a></li>
-            <li aria-current="page">{project.data.title}</li>
-          </ol>
-        </nav>
-
         <h1>{project.data.title}</h1>
         <p class="page-lead">{project.data.description}</p>
 
         <div class="article-meta">
           <StatusBadge status={project.data.status} />
+          <span aria-hidden="true">&middot;</span>
+          <a href="/about/" rel="author" class="article-author">{SITE.author.name}</a>
           <span aria-hidden="true">&middot;</span>
           <time datetime={project.data.pubDate.toISOString()}>
             {formatUkDate(project.data.pubDate)}
@@ -113,11 +128,15 @@ const schema = buildLabProjectSchema({
     <div class="shell">
       <div class="prose">
         <Content />
-        <hr />
-        <p>
-          <a href="/lab/" class="section-link">&larr; Back to all Lab entries</a>
-        </p>
       </div>
     </div>
   </article>
+
+  <nav class="article-back" aria-label="Section navigation">
+    <div class="shell">
+      <div class="article-back-inner">
+        <a href="/lab/" class="section-link">&larr; Back to all Lab entries</a>
+      </div>
+    </div>
+  </nav>
 </BaseLayout>
