@@ -108,8 +108,10 @@ export default {
       if (mdResponse.ok) {
         const body = await mdResponse.text();
         const estimatedTokens = Math.max(1, Math.ceil(body.length / 4));
+        const canonicalPath = mdAssetPath === '/index.md' ? '/' : `${mdAssetPath.slice(0, -3)}/`;
         const headers = new Headers(mdResponse.headers);
         headers.set('Content-Type', 'text/markdown; charset=utf-8');
+        headers.set('Link', `<https://paulbeer.uk${canonicalPath}>; rel="canonical"`);
         headers.set('x-markdown-tokens', String(estimatedTokens));
         headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
         headers.set('X-Content-Type-Options', 'nosniff');

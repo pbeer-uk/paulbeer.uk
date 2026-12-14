@@ -26,8 +26,11 @@ https://:worker.:account.workers.dev/*
 /*.md
   Content-Type: text/markdown; charset=utf-8
 
+/index.md
+  Link: <https://paulbeer.uk/>; rel="canonical"
+
 /notes/*.md
-  Content-Type: text/markdown; charset=utf-8
+  Link: <https://paulbeer.uk/notes/:splat/>; rel="canonical"
 
 /lab/*.md
-  Content-Type: text/markdown; charset=utf-8
+  Link: <https://paulbeer.uk/lab/:splat/>; rel="canonical"
