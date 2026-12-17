@@ -1,6 +1,6 @@
 ---
-title: "Building paulbeer.uk with AI"
-description: "Build notes from creating paulbeer.uk with Google Antigravity, Astro and Cloudflare Workers - decision speed, visual identity, search setup and launch checks."
+title: "Building a website with AI"
+description: "Using Google Antigravity, Astro and Cloudflare to build this site - what I learnt and where the agent needed steering."
 pubDate: 2026-12-09
 category: "Web & AI"
 tags:
@@ -109,6 +109,6 @@ None of these habits add much overhead, and none guarantee you'll catch every ga
 
 ## After the first build
 
-Overall, building paulbeer.uk was straightforward, though the site is still basic. Bigger issues are much more likely to come to light as it grows and gets more complex.
+Overall, building the site was straightforward, though it's still basic. Bigger issues are much more likely to come to light as it grows and gets more complex.
 
-I'm a Claude user at work, so this was my first proper run with Google Antigravity (mostly using Gemini 4 Neon). It was easy to get started with and I haven't noticed any missing features yet. Swarms look powerful, and Antigravity's [Orchestrator](https://antigravity.google/blog/gemini-4-hydrogen-in-google-antigravity/) - which pairs heavier reasoning models for planning with faster ones for execution - feels like a good way to balance power and efficiency. I'll need more time with it before drawing a firm conclusion, though. With paulbeer.uk now live, I'll use it to publish working notes and [small experiments](/lab/) as I build them.
+I'm a Claude user at work, so this was my first proper run with Google Antigravity (mostly using Gemini 4 Neon). It was easy to get started with and I haven't noticed any missing features yet. Swarms look powerful, and Antigravity's [Orchestrator](https://antigravity.google/blog/gemini-4-hydrogen-in-google-antigravity/) - which pairs heavier reasoning models for planning with faster ones for execution - feels like a good way to balance power and efficiency. I'll need more time with it before drawing a firm conclusion, though. With the site now live, I'll use it to publish working notes and [small experiments](/lab/) as I build them.
