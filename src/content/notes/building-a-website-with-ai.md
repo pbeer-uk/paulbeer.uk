@@ -12,7 +12,7 @@ tags:
 draft: false
 ---
 
-I wanted to try out Google Antigravity, and seeing how well it could build and launch a website felt like an interesting first project. A website needs content, so using it to help draft my working notes, including this post, was a natural next step. Antigravity made the build and visual design quick, though bigger decisions still needed me to step in. It also needed steering in two opposite directions: prompting it on launch basics it missed (like DNS and email-security records), and stopping it from building things we'd agreed to leave for later. These are my notes from the build.
+I wanted to try out Google Antigravity, and seeing how well it could build and launch a website felt like an interesting first project. A website needs content, so using it to help draft notes, including this post, was a natural next step. Antigravity made the build and visual design quick, though bigger decisions still needed me to step in. It also needed steering in two opposite directions: prompting it on launch basics it missed (like DNS and email-security records), and stopping it from building things we'd agreed to leave for later. These are my notes from the build.
 
 ## Outdated web advice
 
@@ -111,4 +111,4 @@ None of these habits add much overhead, and none guarantee you'll catch every ga
 
 Overall, building the site was straightforward, though it's still basic. Bigger issues are much more likely to come to light as it grows and gets more complex.
 
-I'm a Claude user at work, so this was my first proper run with Google Antigravity (mostly using Gemini 4 Neon). It was easy to get started with and I haven't noticed any missing features yet. Swarms look powerful, and Antigravity's [Orchestrator](https://antigravity.google/blog/gemini-4-hydrogen-in-google-antigravity/) - which pairs heavier reasoning models for planning with faster ones for execution - feels like a good way to balance power and efficiency. I'll need more time with it before drawing a firm conclusion, though. With the site now live, I'll use it to publish working notes and [small experiments](/lab/) as I build them.
+I'm a Claude user at work, so this was my first proper run with Google Antigravity (mostly using Gemini 4 Neon). It was easy to get started with and I haven't noticed any missing features yet. Swarms look powerful, and Antigravity's [Orchestrator](https://antigravity.google/blog/gemini-4-hydrogen-in-google-antigravity/) - which pairs heavier reasoning models for planning with faster ones for execution - feels like a good way to balance power and efficiency. I'll need more time with it before drawing a firm conclusion, though. With the site now live, I'll use it to publish notes and [small experiments](/lab/) as I build them.
