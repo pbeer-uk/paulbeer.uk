@@ -209,6 +209,7 @@
   /* Hero / Page Intro */
   .hero {
     padding-block: clamp(2.75rem, 6vw, 4.75rem) clamp(2.5rem, 5vw, 3.75rem);
+    border-block-end: 1px solid var(--color-border-subtle);
   }
 
   .hero-grid {
@@ -217,7 +218,7 @@
   }
 
   @media (min-width: 46rem) {
-    .hero-grid {
+    .hero-grid:has(> :nth-child(2)) {
       grid-template-columns: minmax(0, 1fr) minmax(13rem, 15.5rem);
       align-items: start;
       gap: var(--space-7);
@@ -225,13 +226,12 @@
   }
 
   .hero-title {
-    margin-block-start: var(--space-3);
     max-inline-size: 20ch;
   }
 
   .hero-lead {
     margin-block-start: var(--space-4);
-    max-inline-size: 56ch;
+    max-inline-size: 60ch;
     font-size: var(--text-md);
     line-height: var(--leading-normal);
     color: var(--color-ink-secondary);
@@ -302,13 +302,13 @@
     }
 
     &.primary {
-      background-color: var(--color-ink);
-      border-color: var(--color-ink);
+      background-color: var(--color-accent);
+      border-color: var(--color-accent);
       color: var(--color-bg);
 
       &:hover {
-        background-color: var(--color-accent);
-        border-color: var(--color-accent);
+        background-color: var(--color-ink);
+        border-color: var(--color-ink);
         color: var(--color-bg);
       }
     }
@@ -320,15 +320,32 @@
     border-block-end: 1px solid var(--color-border-subtle);
   }
 
-  .page-header h1 {
-    margin-block-start: var(--space-3);
-  }
-
   .page-lead {
     margin-block-start: var(--space-4);
     max-inline-size: 60ch;
     font-size: var(--text-md);
     color: var(--color-ink-secondary);
+  }
+
+  .section-intro {
+    margin-block-start: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--color-ink-secondary);
+    max-inline-size: 56ch;
+  }
+
+  .prose a,
+  .hero-spec a,
+  .page-lead a {
+    color: var(--color-accent);
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 1px;
+
+    &:hover {
+      color: var(--color-accent);
+      text-decoration-color: var(--color-accent);
+      text-decoration-thickness: 2px;
+    }
   }
 
   /* Breadcrumb navigation */
@@ -654,7 +671,8 @@
       padding: var(--space-4) var(--space-5);
       border: 1px solid var(--color-border-subtle);
       border-radius: var(--radius-md);
-      overflow-x: auto;
+      white-space: pre-wrap;
+      overflow-wrap: break-word;
       font-size: var(--text-sm);
       line-height: 1.55;
     }

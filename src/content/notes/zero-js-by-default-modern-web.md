@@ -4,6 +4,7 @@ description: "The architectural choices behind paulbeer.uk — Astro static HTML
 pubDate: 2026-12-03
 category: "Web Architecture"
 tags: ["Astro", "Core Web Vitals", "Modern CSS", "Schema.org"]
+draft: true
 ---
 
 Most personal sites ship tens or hundreds of kilobytes of client-side JavaScript to solve problems the web platform already handles natively. For `paulbeer.uk`, the constraint was simple: **zero client-side JavaScript by default**, guided by Chrome's Modern Web Guidance and Bauhaus functionalism.

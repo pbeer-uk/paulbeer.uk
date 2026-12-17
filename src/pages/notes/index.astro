@@ -11,7 +11,7 @@ const notes = (await getCollection('notes', ({ data }) => !data.draft)).sort(
 
 const pageTitle = `Notes - ${SITE.name}`;
 const pageDescription =
-  'Working notes on building with AI, modern web architecture, and search engineering.';
+  'Notes on side projects, AI experiments and search - how they went and what I learnt.';
 const pageUrl = `${SITE.url}/notes/`;
 
 const schema = buildCollectionSchema({
@@ -36,13 +36,9 @@ const schema = buildCollectionSchema({
           <li aria-current="page">Notes</li>
         </ol>
       </nav>
-      <p class="section-kicker">
-        <span class="section-kicker-num">02</span>
-        <span>Writing &amp; Field Notes</span>
-      </p>
       <h1>Notes</h1>
       <p class="page-lead">
-        Working notes on building with AI, modern web experiments, and search engineering.
+        Notes on side projects, AI experiments and search - how they went and what I learnt.
         Subscribe via <a href="/rss.xml">RSS</a>.
       </p>
     </div>

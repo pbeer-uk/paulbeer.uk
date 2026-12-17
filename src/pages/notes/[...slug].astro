@@ -65,11 +65,6 @@ const schema = buildNoteSchema({
   <article>
     <header class="article-header">
       <div class="shell">
-        <p class="section-kicker">
-          <span class="section-kicker-num">&bull;</span>
-          <span>{note.data.category}</span>
-        </p>
-
         <h1>{note.data.title}</h1>
         <p class="page-lead">{note.data.description}</p>
 
@@ -94,6 +89,8 @@ const schema = buildNoteSchema({
           }
           <span aria-hidden="true">&middot;</span>
           <span>{minutes} min read</span>
+          <span aria-hidden="true">&middot;</span>
+          <span>{note.data.category}</span>
         </div>
 
         {

@@ -1,45 +1,122 @@
 ---
-import { SITE, SOCIAL_LINKS } from '../data/site';
+import { getCollection } from 'astro:content';
+import { NAV_ITEMS, SITE, SOCIAL_LINKS } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { buildHomeSchema } from '../lib/schema';
+import { estimateReadingTime, formatIsoDate } from '../lib/utils';
 
 const schema = buildHomeSchema(`${SITE.url}/`);
+const hasLab = NAV_ITEMS.some((item) => item.href === '/lab/');
+const pageTitle = SITE.holdingMode ? SITE.title : 'Paul Beer - Notes and experiments with AI and the web';
+const notes = SITE.holdingMode
+  ? []
+  : (await getCollection('notes', ({ data }) => !data.draft))
+      .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+      .slice(0, 5);
 ---
 
 <BaseLayout
-  title={SITE.title}
+  title={pageTitle}
   description={SITE.description}
   ogType="website"
   markdownUrl="/index.md"
   schema={schema}
 >
-  <section class="holding">
-    <div class="shell holding-inner">
-      <p class="holding-status">
-        <span class="holding-bar" aria-hidden="true"></span>
-        <span>In progress</span>
-      </p>
+  {
+    SITE.holdingMode ? (
+      <section class="holding">
+        <div class="shell holding-inner">
+          <p class="holding-status">
+            <span class="holding-bar" aria-hidden="true"></span>
+            <span>In progress</span>
+          </p>
 
-      <h1 class="holding-title">
-        Working notes and experiments in search, technology, and AI.
-      </h1>
+          <h1 class="holding-title">
+            Working notes and experiments in search, technology, and AI.
+          </h1>
 
-      <p class="holding-lead">
-        A new site is taking shape here. Experiments and notes will appear as they&rsquo;re ready.
-      </p>
+          <p class="holding-lead">
+            A new site is taking shape here. Experiments and notes will appear as they&rsquo;re ready.
+          </p>
 
-      <ul class="holding-links" role="list">
-        {
-          SOCIAL_LINKS.map((link) => (
-            <li>
-              <a href={link.href} rel="me noopener noreferrer">
-                <span>{link.label}</span>
-                <span class="holding-arrow" aria-hidden="true">&rarr;</span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
+          <ul class="holding-links" role="list">
+            {
+              SOCIAL_LINKS.map((link) => (
+                <li>
+                  <a href={link.href} rel="me noopener noreferrer">
+                    <span>{link.label}</span>
+                    <span class="holding-arrow" aria-hidden="true">&rarr;</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+    ) : (
+      <>
+        <section class="hero">
+          <div class="shell hero-grid">
+            <div>
+              <h1 class="hero-title">Notes and experiments with AI and the web</h1>
+              <p class="hero-lead">
+                I&rsquo;m Paul, and this is a small space for side projects and AI experiments - some
+                search-related, others just ideas I wanted to try out. I share notes here on how
+                they went and what I learnt.
+              </p>
+              <div class="hero-actions">
+                <a href="/notes/" class="action-link primary">Notes &rarr;</a>
+                {hasLab && <a href="/lab/" class="action-link">Lab</a>}
+                <a href="/about/" class="action-link">About</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page-section" aria-labelledby="latest-notes-heading">
+          <div class="shell">
+            <div class="section-header">
+              <div>
+                <h2 id="latest-notes-heading">Notes</h2>
+              </div>
+              <a href="/notes/" class="section-link">All notes &rarr;</a>
+            </div>
+
+            {
+              notes.length > 0 ? (
+                <ul class="index-list" role="list">
+                  {notes.map((note) => {
+                    const { minutes } = estimateReadingTime(note.body);
+                    return (
+                      <li class="index-item">
+                        <a href={`/notes/${note.id}/`} class="index-row">
+                          <time class="index-meta-left" datetime={note.data.pubDate.toISOString()}>
+                            {formatIsoDate(note.data.pubDate)}
+                          </time>
+                          <span class="index-body">
+                            <span class="index-title">{note.data.title}</span>
+                            <span class="index-summary">{note.data.description}</span>
+                            {note.data.tags.length > 0 && (
+                              <span class="index-tags">
+                                {note.data.tags.map((tag) => (
+                                  <span class="tag">{tag}</span>
+                                ))}
+                              </span>
+                            )}
+                          </span>
+                          <span class="index-meta-right">{minutes} min read</span>
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : (
+                <p class="empty-state">First field notes are in progress.</p>
+              )
+            }
+          </div>
+        </section>
+      </>
+    )
+  }
 </BaseLayout>

@@ -4,7 +4,7 @@ import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { getCollection, render } from 'astro:content';
-import { SITE } from '../data/site';
+import { NAV_ITEMS, SITE } from '../data/site';
 
 /** Rewrite root-relative href/src attributes to absolute site URLs for RSS readers. */
 function absolutiseUrls(html: string, siteUrl: string): string {
@@ -17,9 +17,11 @@ export async function GET(context: APIContext) {
   const renderers = await loadRenderers([mdxContainerRenderer()]);
   const container = await AstroContainer.create({ renderers });
 
+  const includeLab = NAV_ITEMS.some((item) => item.href === '/lab/');
+
   const [notes, labProjects] = await Promise.all([
     getCollection('notes', ({ data }) => !data.draft),
-    getCollection('lab', ({ data }) => !data.draft),
+    includeLab ? getCollection('lab', ({ data }) => !data.draft) : Promise.resolve([]),
   ]);
 
   const noteItems = await Promise.all(

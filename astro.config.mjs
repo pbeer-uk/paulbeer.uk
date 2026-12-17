@@ -181,6 +181,7 @@ export default defineConfig({
         dark: 'github-dark-dimmed',
       },
       defaultColor: false,
+      wrap: true,
     },
   },
 });

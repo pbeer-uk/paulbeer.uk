@@ -16,14 +16,15 @@ export const SITE = {
   url: 'https://paulbeer.uk',
   locale: 'en-GB',
   ogLocale: 'en_GB',
-  holdingMode: true,
+  holdingMode: false,
   title: 'Paul Beer',
-  description: 'Working notes and experiments on search, technology, and AI.',
+  description:
+    'Notes and experiments with AI and the web - side projects, search experiments and what I learnt along the way.',
   author: {
     name: 'Paul Beer',
     role: 'Head of Technical SEO & MarTech',
     location: 'United Kingdom',
-    bio: 'Working notes and experiments on search, technology, and AI.',
+    bio: 'Notes and experiments on AI, search and the web.',
     knowsAbout: [
       'Technical SEO',
       'MarTech',
@@ -38,7 +39,8 @@ export const SITE = {
 
 export const NAV_ITEMS: readonly NavItem[] = [
   { label: 'About', href: '/about/' },
-  { label: 'Lab', href: '/lab/' },
+  // Re-enable Lab once Lab projects are published:
+  // { label: 'Lab', href: '/lab/' },
   { label: 'Notes', href: '/notes/' },
 ] as const;
 

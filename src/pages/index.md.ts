@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { SITE, SOCIAL_LINKS } from '../data/site';
+import { NAV_ITEMS, SITE, SOCIAL_LINKS } from '../data/site';
 import { buildMarkdownDocument, markdownResponse } from '../lib/markdown';
 
 export const GET: APIRoute = () => {
@@ -13,13 +13,11 @@ export const GET: APIRoute = () => {
         ...(socialLines ? ['', '## Elsewhere', '', socialLines] : []),
       ].join('\n')
     : [
-        `Working notes and experiments on search, technology, and AI by ${SITE.author.name}.`,
+        "I'm Paul, and this is a small space for side projects and AI experiments - some search-related, others just ideas I wanted to try out. I share notes here on how they went and what I learnt.",
         '',
         '## Sections',
         '',
-        `- [About](${SITE.url}/about/)`,
-        `- [Lab](${SITE.url}/lab/)`,
-        `- [Notes](${SITE.url}/notes/)`,
+        ...NAV_ITEMS.map((item) => `- [${item.label}](${SITE.url}${item.href})`),
         `- [RSS](${SITE.url}/rss.xml)`,
         ...(socialLines ? ['', '## Elsewhere', '', socialLines] : []),
       ].join('\n');
