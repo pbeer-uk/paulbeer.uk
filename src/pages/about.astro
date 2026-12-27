@@ -1,19 +1,21 @@
 ---
+import { ABOUT_PAGE } from '../data/about';
 import { SITE } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { buildAboutSchema } from '../lib/schema';
 
-const pageTitle = `About - ${SITE.name}`;
-const pageDescription =
-  'About Paul Beer, a UK-based Head of Technical SEO and MarTech sharing notes on side projects, AI experiments and search.';
+const pageTitle = `${ABOUT_PAGE.title} - ${SITE.name}`;
+const pageDescription = ABOUT_PAGE.description;
 const pageUrl = `${SITE.url}/about/`;
 const schema = buildAboutSchema(pageUrl, pageTitle, pageDescription);
+const typographic = (text: string) => text.replaceAll("'", '’');
 ---
 
 <BaseLayout
   title={pageTitle}
   description={pageDescription}
   ogType="profile"
+  markdownUrl="/about.md"
   schema={schema}
 >
   <header class="page-header">
@@ -21,87 +23,37 @@ const schema = buildAboutSchema(pageUrl, pageTitle, pageDescription);
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <ol>
           <li><a href="/">Home</a></li>
-          <li aria-current="page">About</li>
+          <li aria-current="page">{ABOUT_PAGE.title}</li>
         </ol>
       </nav>
-      <h1>About</h1>
-      <p class="page-lead">
-        I&rsquo;m Paul, a UK-based Head of Technical SEO and MarTech. I use this site to share
-        notes on side projects and AI experiments - things I&rsquo;ve built and tested myself, and
-        how they went.
-      </p>
+      <h1>{ABOUT_PAGE.title}</h1>
+      <p class="page-lead">{typographic(ABOUT_PAGE.lead)}</p>
     </div>
   </header>
 
-  <section class="page-section">
-    <div class="shell">
-      <div class="section-header">
-        <div>
-          <h2>Background</h2>
+  {
+    ABOUT_PAGE.sections.map((section) => (
+      <section class="page-section">
+        <div class="shell">
+          <div class="section-header">
+            <div>
+              <h2>{section.heading}</h2>
+            </div>
+          </div>
+
+          <div class="prose prose-compact">
+            {section.paragraphs.map((paragraph) => (
+              <p>{paragraph.map((segment) =>
+                typeof segment === 'string' ? (
+                  typographic(segment)
+                ) : (
+                  <a href={segment.href} rel={segment.rel}>{typographic(segment.label)}</a>
+                )
+              )}</p>
+            ))}
+          </div>
         </div>
-      </div>
-
-      <div class="prose prose-compact">
-        <p>
-          I began building websites and bespoke web applications in 2003. Over time my work moved
-          across into digital marketing, analytics, experimentation and SEO, which turned out to be
-          a useful combination - understanding how sites are built makes technical search problems
-          much easier to diagnose and fix.
-        </p>
-        <p>
-          Today I lead technical SEO and MarTech across large-scale websites, working closely with
-          product and engineering teams. A growing part of that work is figuring out where AI and
-          agentic workflows save time or improve quality, and where they don&rsquo;t.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="page-section">
-    <div class="shell">
-      <div class="section-header">
-        <div>
-          <h2>Side projects and experiments</h2>
-        </div>
-      </div>
-
-      <div class="prose prose-compact">
-        <p>
-          I use side projects to try out AI tools and ideas I&rsquo;m curious about - some related
-          to search, others just for fun. So far that&rsquo;s included recreating a classic Amiga
-          biplane game (with a steady stream of feature requests from my son) alongside small web
-          and SEO tools.
-        </p>
-        <p>
-          Away from screens, I do a lot of my thinking with pen and paper (which has taken me
-          further down a pens-and-ink rabbit hole than I originally planned), usually alongside a
-          decent coffee.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="page-section">
-    <div class="shell">
-      <div class="section-header">
-        <div>
-          <h2>About this site</h2>
-        </div>
-      </div>
-
-      <div class="prose prose-compact">
-        <p>
-          This site is built with Astro, vanilla CSS and Cloudflare Workers, with a simple,
-          stripped-back layout. If you&rsquo;re curious about how it came together and what came up
-          along the way, I wrote about it in{' '}
-          <a href="/notes/building-a-website-with-ai/">Building a website with AI</a>.
-        </p>
-        <p>
-          I&rsquo;m always happy to compare notes on technical SEO, MarTech, experimentation or how
-          AI is changing the web. You can find me on{' '}
-          <a href="https://www.linkedin.com/in/paul-beer-uk/" rel="me noopener noreferrer">LinkedIn</a>.
-        </p>
-      </div>
-    </div>
-  </section>
+      </section>
+    ))
+  }
 </BaseLayout>

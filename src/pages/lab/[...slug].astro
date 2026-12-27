@@ -19,7 +19,7 @@ const { Content } = await render(project);
 
 const pageTitle = `${project.data.title} - Lab - ${SITE.name}`;
 const pageUrl = `${SITE.url}/lab/${project.id}/`;
-const ogImagePath = project.data.ogImage ?? SITE.ogImage;
+const ogImagePath = project.data.ogImage?.src ?? SITE.ogImage;
 const absoluteOgImage = new URL(ogImagePath, SITE.url).toString();
 
 const schema = buildLabProjectSchema({
@@ -29,12 +29,25 @@ const schema = buildLabProjectSchema({
   pubDate: project.data.pubDate,
   updatedDate: project.data.updatedDate,
   stack: project.data.stack,
+  tags: project.data.tags,
   repoUrl: project.data.repoUrl,
   demoUrl: project.data.demoUrl,
   applicationCategory: project.data.applicationCategory,
   ogImageUrl: absoluteOgImage,
+  ogImageWidth: project.data.ogImage?.width,
+  ogImageHeight: project.data.ogImage?.height,
   isDefaultOgImage: !project.data.ogImage,
 });
+
+const displayTags = project.data.tags.length > 0 ? project.data.tags : project.data.stack;
+const demoHref = project.data.demoUrl?.startsWith(SITE.url)
+  ? project.data.demoUrl.slice(SITE.url.length)
+  : project.data.demoUrl;
+const isExternalDemo = Boolean(
+  project.data.demoUrl && !project.data.demoUrl.startsWith(SITE.url),
+);
+const demoLabel =
+  project.data.applicationCategory === 'GameApplication' ? 'Play demo' : 'Open demo';
 ---
 
 <BaseLayout
@@ -43,11 +56,13 @@ const schema = buildLabProjectSchema({
   canonicalUrl={project.data.canonicalUrl}
   ogType="article"
   ogImage={ogImagePath}
+  ogImageWidth={project.data.ogImage?.width}
+  ogImageHeight={project.data.ogImage?.height}
   ogImageAlt={project.data.ogImageAlt ?? project.data.title}
   publishedTime={project.data.pubDate}
   modifiedTime={project.data.updatedDate ?? project.data.pubDate}
   section="Lab"
-  tags={project.data.stack}
+  tags={displayTags}
   markdownUrl={`/lab/${project.id}.md`}
   schema={schema}
 >
@@ -71,52 +86,51 @@ const schema = buildLabProjectSchema({
 
         <div class="article-meta">
           <StatusBadge status={project.data.status} />
-          <span aria-hidden="true">&middot;</span>
           <a href="/about/" rel="author" class="article-author">{SITE.author.name}</a>
-          <span aria-hidden="true">&middot;</span>
           <time datetime={project.data.pubDate.toISOString()}>
             {formatUkDate(project.data.pubDate)}
           </time>
           {
             project.data.updatedDate && (
-              <>
-                <span aria-hidden="true">&middot;</span>
-                <span>
-                  Updated{' '}
-                  <time datetime={project.data.updatedDate.toISOString()}>
-                    {formatUkDate(project.data.updatedDate)}
-                  </time>
-                </span>
-              </>
+              <span>
+                Updated{' '}
+                <time datetime={project.data.updatedDate.toISOString()}>
+                  {formatUkDate(project.data.updatedDate)}
+                </time>
+              </span>
             )
           }
         </div>
 
         {
-          project.data.stack.length > 0 && (
+          displayTags.length > 0 && (
             <div class="index-tags article-tags">
-              {project.data.stack.map((tech) => (
-                <span class="tag">{tech}</span>
+              {displayTags.map((tag) => (
+                <span class="tag">{tag}</span>
               ))}
             </div>
           )
         }
 
         {
-          (project.data.repoUrl || project.data.demoUrl) && (
+          (project.data.repoUrl || demoHref) && (
             <div class="article-links">
+              {demoHref && (
+                <a
+                  href={demoHref}
+                  class="action-link primary"
+                  {...(isExternalDemo ? { rel: 'noopener noreferrer' } : {})}
+                >
+                  {demoLabel} &rarr;
+                </a>
+              )}
               {project.data.repoUrl && (
                 <a
                   href={project.data.repoUrl}
-                  class="action-link primary"
+                  class={demoHref ? 'action-link' : 'action-link primary'}
                   rel="noopener noreferrer"
                 >
                   Source repository &rarr;
-                </a>
-              )}
-              {project.data.demoUrl && (
-                <a href={project.data.demoUrl} class="action-link" rel="noopener noreferrer">
-                  Live site &rarr;
                 </a>
               )}
             </div>

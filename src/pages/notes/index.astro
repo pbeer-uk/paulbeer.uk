@@ -27,7 +27,12 @@ const schema = buildCollectionSchema({
 });
 ---
 
-<BaseLayout title={pageTitle} description={pageDescription} schema={schema}>
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  markdownUrl="/notes.md"
+  schema={schema}
+>
   <header class="page-header">
     <div class="shell">
       <nav class="breadcrumb" aria-label="Breadcrumb">

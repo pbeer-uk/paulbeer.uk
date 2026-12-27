@@ -48,7 +48,7 @@ export async function GET(context: APIContext) {
         pubDate: entry.data.pubDate,
         description: entry.data.description,
         link: `/lab/${entry.id}/`,
-        categories: ['Lab', ...entry.data.stack],
+        categories: ['Lab', ...entry.data.tags],
         content: html,
       };
     }),

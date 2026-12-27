@@ -22,6 +22,7 @@ export const GET: APIRoute = ({ props }) => {
     pubDate: project.data.pubDate,
     updatedDate: project.data.updatedDate,
     status: project.data.status,
+    tags: project.data.tags,
     stack: project.data.stack,
     repoUrl: project.data.repoUrl,
     demoUrl: project.data.demoUrl,

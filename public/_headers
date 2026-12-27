@@ -29,8 +29,20 @@ https://:worker.:account.workers.dev/*
 /index.md
   Link: <https://paulbeer.uk/>; rel="canonical"
 
+/about.md
+  Link: <https://paulbeer.uk/about/>; rel="canonical"
+
+/notes.md
+  Link: <https://paulbeer.uk/notes/>; rel="canonical"
+
+/lab.md
+  Link: <https://paulbeer.uk/lab/>; rel="canonical"
+
 /notes/*.md
   Link: <https://paulbeer.uk/notes/:splat/>; rel="canonical"
 
 /lab/*.md
   Link: <https://paulbeer.uk/lab/:splat/>; rel="canonical"
+
+/lab/*/play/*
+  X-Robots-Tag: noindex, follow

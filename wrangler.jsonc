@@ -15,6 +15,6 @@
     "binding": "ASSETS",
     "html_handling": "force-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/", "/notes/*", "/lab/*", "!/notes/*.md", "!/lab/*.md"]
+    "run_worker_first": ["/", "/about", "/about/", "/notes", "/notes/*", "/lab", "/lab/*", "!/notes/*.md", "!/lab/*.md", "!/lab/*/play", "!/lab/*/play/*"]
   }
 }

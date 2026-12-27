@@ -1,9 +1,10 @@
 /**
  * Route-scoped Cloudflare Worker for Markdown for Agents content negotiation.
  *
- * Scoped via `run_worker_first` in wrangler.jsonc to `/`, `/notes/*`, and `/lab/*`
- * (excluding direct `.md` requests) so static CSS, fonts, images, and metadata
- * bypass the Worker completely with zero Worker invocations.
+ * Scoped via `run_worker_first` in wrangler.jsonc to `/`, `/about`, `/about/`,
+ * `/notes`, `/notes/*`, `/lab`, and `/lab/*` (excluding direct `.md` requests)
+ * so static CSS, fonts, images, and metadata bypass the Worker completely with
+ * zero Worker invocations.
  */
 
 interface AssetFetcher {
@@ -63,10 +64,24 @@ function resolveMarkdownAssetPath(pathname: string): string | null {
     return null;
   }
 
+  if (trimmed === '/about') {
+    return '/about.md';
+  }
+  if (trimmed === '/notes') {
+    return '/notes.md';
+  }
+  if (trimmed === '/lab') {
+    return '/lab.md';
+  }
+
   if (trimmed.startsWith('/notes/') && trimmed.length > '/notes/'.length) {
     return `${trimmed}.md`;
   }
   if (trimmed.startsWith('/lab/') && trimmed.length > '/lab/'.length) {
+    const labSubpath = trimmed.slice('/lab/'.length);
+    if (labSubpath.includes('/')) {
+      return null;
+    }
     return `${trimmed}.md`;
   }
 

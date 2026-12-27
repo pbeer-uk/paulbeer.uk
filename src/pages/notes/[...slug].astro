@@ -19,7 +19,7 @@ const { minutes, words } = estimateReadingTime(note.body);
 
 const pageTitle = `${note.data.title} - ${SITE.name}`;
 const pageUrl = `${SITE.url}/notes/${note.id}/`;
-const ogImagePath = note.data.ogImage ?? SITE.ogImage;
+const ogImagePath = note.data.ogImage?.src ?? SITE.ogImage;
 const absoluteOgImage = new URL(ogImagePath, SITE.url).toString();
 
 const schema = buildNoteSchema({
@@ -32,6 +32,8 @@ const schema = buildNoteSchema({
   tags: note.data.tags,
   wordCount: words,
   ogImageUrl: absoluteOgImage,
+  ogImageWidth: note.data.ogImage?.width,
+  ogImageHeight: note.data.ogImage?.height,
   isDefaultOgImage: !note.data.ogImage,
 });
 ---
@@ -42,6 +44,8 @@ const schema = buildNoteSchema({
   canonicalUrl={note.data.canonicalUrl}
   ogType="article"
   ogImage={ogImagePath}
+  ogImageWidth={note.data.ogImage?.width}
+  ogImageHeight={note.data.ogImage?.height}
   ogImageAlt={note.data.ogImageAlt ?? note.data.title}
   publishedTime={note.data.pubDate}
   modifiedTime={note.data.updatedDate ?? note.data.pubDate}
@@ -70,26 +74,20 @@ const schema = buildNoteSchema({
 
         <div class="article-meta">
           <a href="/about/" rel="author" class="article-author">{SITE.author.name}</a>
-          <span aria-hidden="true">&middot;</span>
           <time datetime={note.data.pubDate.toISOString()}>
             {formatUkDate(note.data.pubDate)}
           </time>
           {
             note.data.updatedDate && (
-              <>
-                <span aria-hidden="true">&middot;</span>
-                <span>
-                  Updated{' '}
-                  <time datetime={note.data.updatedDate.toISOString()}>
-                    {formatUkDate(note.data.updatedDate)}
-                  </time>
-                </span>
-              </>
+              <span>
+                Updated{' '}
+                <time datetime={note.data.updatedDate.toISOString()}>
+                  {formatUkDate(note.data.updatedDate)}
+                </time>
+              </span>
             )
           }
-          <span aria-hidden="true">&middot;</span>
           <span>{minutes} min read</span>
-          <span aria-hidden="true">&middot;</span>
           <span>{note.data.category}</span>
         </div>
 

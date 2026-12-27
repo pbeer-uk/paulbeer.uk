@@ -14,20 +14,28 @@ export interface SchemaCollectionItem {
   description?: string;
 }
 
-function imageObjectNode(url: string, isDefaultOg = false): Record<string, unknown> {
+function imageObjectNode(
+  url: string,
+  options: { isDefaultOg?: boolean; width?: number; height?: number } = {},
+): Record<string, unknown> {
+  const width = options.width ?? (options.isDefaultOg ? 1200 : undefined);
+  const height = options.height ?? (options.isDefaultOg ? 630 : undefined);
   return {
     '@type': 'ImageObject',
     url,
-    ...(isDefaultOg ? { width: 1200, height: 630 } : {}),
+    ...(width ? { width } : {}),
+    ...(height ? { height } : {}),
   };
 }
 
 export function personNode(): Record<string, unknown> {
+  const aboutUrl = `${SITE.url}/about/`;
   return {
     '@type': 'Person',
     '@id': PERSON_ID,
     name: SITE.author.name,
-    url: `${SITE.url}/`,
+    url: SITE.holdingMode ? `${SITE.url}/` : aboutUrl,
+    ...(!SITE.holdingMode ? { mainEntityOfPage: { '@id': `${aboutUrl}#webpage` } } : {}),
     jobTitle: SITE.author.role,
     description: SITE.author.bio,
     knowsAbout: [...SITE.author.knowsAbout],
@@ -69,7 +77,7 @@ export function buildHomeSchema(pageUrl: string): Record<string, unknown> {
       personNode(),
       websiteNode(),
       {
-        '@type': 'ProfilePage',
+        '@type': SITE.holdingMode ? 'ProfilePage' : 'WebPage',
         '@id': `${pageUrl}#webpage`,
         url: pageUrl,
         name: SITE.title,
@@ -77,7 +85,7 @@ export function buildHomeSchema(pageUrl: string): Record<string, unknown> {
         inLanguage: SITE.locale,
         isPartOf: { '@id': WEBSITE_ID },
         about: { '@id': PERSON_ID },
-        mainEntity: { '@id': PERSON_ID },
+        ...(SITE.holdingMode ? { mainEntity: { '@id': PERSON_ID } } : {}),
       },
     ],
   };
@@ -97,7 +105,7 @@ export function buildAboutSchema(pageUrl: string, title: string, description: st
         pageUrl,
       ),
       {
-        '@type': 'AboutPage',
+        '@type': ['AboutPage', 'ProfilePage'],
         '@id': `${pageUrl}#webpage`,
         url: pageUrl,
         name: title,
@@ -167,6 +175,8 @@ export function buildNoteSchema(options: {
   tags: string[];
   wordCount: number;
   ogImageUrl: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
   isDefaultOgImage?: boolean;
 }): Record<string, unknown> {
   const {
@@ -179,6 +189,8 @@ export function buildNoteSchema(options: {
     tags,
     wordCount,
     ogImageUrl,
+    ogImageWidth,
+    ogImageHeight,
     isDefaultOgImage = false,
   } = options;
   const articleId = `${pageUrl}#article`;
@@ -214,7 +226,11 @@ export function buildNoteSchema(options: {
         description,
         url: pageUrl,
         mainEntityOfPage: { '@id': `${pageUrl}#webpage` },
-        image: imageObjectNode(ogImageUrl, isDefaultOgImage),
+        image: imageObjectNode(ogImageUrl, {
+          isDefaultOg: isDefaultOgImage,
+          width: ogImageWidth,
+          height: ogImageHeight,
+        }),
         datePublished: pubDate.toISOString(),
         dateModified: (updatedDate ?? pubDate).toISOString(),
         articleSection: category,
@@ -235,10 +251,13 @@ export function buildLabProjectSchema(options: {
   pubDate: Date;
   updatedDate?: Date;
   stack: string[];
+  tags?: string[];
   repoUrl?: string;
   demoUrl?: string;
   applicationCategory?: string;
   ogImageUrl: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
   isDefaultOgImage?: boolean;
 }): Record<string, unknown> {
   const {
@@ -248,24 +267,40 @@ export function buildLabProjectSchema(options: {
     pubDate,
     updatedDate,
     stack,
+    tags = [],
     repoUrl,
     demoUrl,
     applicationCategory,
     ogImageUrl,
+    ogImageWidth,
+    ogImageHeight,
     isDefaultOgImage = false,
   } = options;
   const workId = `${pageUrl}#project`;
   const isWebApp = Boolean(demoUrl);
-  const isCodeProject = !isWebApp && Boolean(repoUrl);
+  const isCodeProject = Boolean(repoUrl);
+
+  const projectType: string | string[] =
+    isWebApp && isCodeProject
+      ? ['WebApplication', 'SoftwareSourceCode']
+      : isWebApp
+        ? 'WebApplication'
+        : isCodeProject
+          ? 'SoftwareSourceCode'
+          : 'CreativeWork';
 
   const projectNode: Record<string, unknown> = {
-    '@type': isWebApp ? 'WebApplication' : isCodeProject ? 'SoftwareSourceCode' : 'CreativeWork',
+    '@type': projectType,
     '@id': workId,
     name: title,
     description,
     url: demoUrl ?? pageUrl,
     mainEntityOfPage: { '@id': `${pageUrl}#webpage` },
-    image: imageObjectNode(ogImageUrl, isDefaultOgImage),
+    image: imageObjectNode(ogImageUrl, {
+      isDefaultOg: isDefaultOgImage,
+      width: ogImageWidth,
+      height: ogImageHeight,
+    }),
     datePublished: pubDate.toISOString(),
     dateModified: (updatedDate ?? pubDate).toISOString(),
     inLanguage: SITE.locale,
@@ -279,11 +314,8 @@ export function buildLabProjectSchema(options: {
         }
       : {}),
     ...(repoUrl ? { codeRepository: repoUrl } : {}),
-    ...(stack.length > 0
-      ? isCodeProject
-        ? { programmingLanguage: stack }
-        : { keywords: stack.join(', ') }
-      : {}),
+    ...(tags.length > 0 ? { keywords: tags.join(', ') } : {}),
+    ...(isCodeProject && stack.length > 0 ? { programmingLanguage: stack } : {}),
   };
 
   return {

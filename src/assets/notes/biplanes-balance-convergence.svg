@@ -1,0 +1,262 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 448" width="760" height="448" role="img" aria-labelledby="chart-title chart-desc">
+  <title id="chart-title">Head-to-head win rate across Biplanes balancing passes</title>
+  <desc id="chart-desc">Dot plot showing first-named aircraft win percentages for all nine head-to-head matchups across WWI, WWII, and Jet Age eras. Matchups spread from 29.1% to 70.9% on the first tuned pass, widened to 8.4% to 91.6% after fixing an AI fire-rate cap and test harness quirks, and converged to 44.7% to 55.3% after re-tuning on an unseen test seed.</desc>
+  <style>
+    :root {
+      --bg: #f6f5f0;
+      --surface: #eeece4;
+      --ink: #161614;
+      --ink-secondary: #4e4c47;
+      --ink-muted: #605d57;
+      --border-subtle: #dad7ce;
+      --border-strong: #878379;
+      --accent: #1d4e89;
+      --accent-subtle: #e2eaf3;
+      --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141413;
+        --surface: #1c1c1a;
+        --ink: #edebe4;
+        --ink-secondary: #aba89f;
+        --ink-muted: #949188;
+        --border-subtle: #2b2a26;
+        --border-strong: #6a675e;
+        --accent: #6ca3e8;
+        --accent-subtle: #192536;
+      }
+    }
+    text {
+      font-family: var(--font-sans);
+    }
+    .title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      fill: var(--ink);
+    }
+    .subtitle {
+      font-size: 11.5px;
+      fill: var(--ink-secondary);
+    }
+    .legend {
+      font-size: 11px;
+      fill: var(--ink-secondary);
+    }
+    .era {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      fill: var(--ink-muted);
+    }
+    .label {
+      font-size: 12px;
+      fill: var(--ink);
+    }
+    .axis {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-variant-numeric: tabular-nums;
+      fill: var(--ink-muted);
+    }
+    .band-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      fill: var(--accent);
+    }
+    .final-val {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      fill: var(--accent);
+    }
+    .frame {
+      fill: var(--bg);
+      stroke: var(--border-subtle);
+      stroke-width: 1;
+    }
+    .divider {
+      stroke: var(--border-subtle);
+      stroke-width: 1;
+    }
+    .row-guide {
+      stroke: var(--border-subtle);
+      stroke-width: 1;
+      opacity: 0.45;
+    }
+    .grid {
+      stroke: var(--border-subtle);
+      stroke-width: 1;
+    }
+    .midline {
+      stroke: var(--border-strong);
+      stroke-width: 1;
+      stroke-dasharray: 3 3;
+    }
+    .band {
+      fill: var(--accent-subtle);
+    }
+    .span {
+      stroke: var(--border-strong);
+      stroke-width: 1.5;
+    }
+    .m-pass2 {
+      fill: var(--bg);
+      stroke: var(--ink-muted);
+      stroke-width: 1.75;
+    }
+    .m-pass3 {
+      fill: var(--ink);
+      stroke: var(--bg);
+      stroke-width: 1;
+    }
+    .m-pass4 {
+      fill: var(--accent);
+      stroke: var(--bg);
+      stroke-width: 1.25;
+    }
+  </style>
+
+  <!-- Outer frame -->
+  <rect class="frame" x="0.5" y="0.5" width="759" height="447" rx="4" />
+
+  <!-- Header -->
+  <text class="title" x="24" y="32">Head-to-head win rate across balancing passes</text>
+  <text class="subtitle" x="24" y="50">First-named plane win % (neutral pilot; 1,000 to 2,000 rounds per matchup)</text>
+
+  <!-- Legend -->
+  <g transform="translate(0, 0)">
+    <circle class="m-pass2" cx="29" cy="70" r="4.5" />
+    <text class="legend" x="40" y="74">First tuned pass</text>
+
+    <polygon class="m-pass3" points="168,64.5 173.5,70 168,75.5 162.5,70" />
+    <text class="legend" x="180" y="74">AI cap &amp; harness fixed</text>
+
+    <circle class="m-pass4" cx="340" cy="70" r="5" />
+    <text class="legend" x="352" y="74">Re-tuned (unseen seed)</text>
+
+    <rect class="band" x="514" y="64" width="14" height="12" rx="2" stroke="var(--border-subtle)" stroke-width="1" />
+    <text class="legend" x="534" y="74">45% to 55% band</text>
+  </g>
+
+  <line class="divider" x1="24" y1="88" x2="736" y2="88" />
+
+  <!-- Target band & vertical grid (0% = 218, 100% = 678, 1% = 4.6px) -->
+  <rect class="band" x="425" y="108" width="46" height="304" />
+  <text class="band-label" x="448" y="102" text-anchor="middle">45–55%</text>
+  <text class="era" x="736" y="102" text-anchor="end">FINAL</text>
+
+  <line class="grid" x1="218" y1="108" x2="218" y2="412" />
+  <line class="grid" x1="333" y1="108" x2="333" y2="412" />
+  <line class="midline" x1="448" y1="108" x2="448" y2="412" />
+  <line class="grid" x1="563" y1="108" x2="563" y2="412" />
+  <line class="grid" x1="678" y1="108" x2="678" y2="412" />
+
+  <!-- WWI -->
+  <text class="era" x="24" y="120">WWI</text>
+
+  <!-- Camel vs Fokker: 48.2% (439.7), 8.4% (256.6), 47.5% (436.5) -->
+  <line class="row-guide" x1="218" y1="138" x2="678" y2="138" />
+  <text class="label" x="24" y="142">Camel vs Fokker</text>
+  <line class="span" x1="256.6" y1="138" x2="439.7" y2="138" />
+  <circle class="m-pass2" cx="439.7" cy="138" r="4.5" />
+  <polygon class="m-pass3" points="256.6,132.5 262.1,138 256.6,143.5 251.1,138" />
+  <circle class="m-pass4" cx="436.5" cy="138" r="5.2" />
+  <text class="final-val" x="736" y="142" text-anchor="end">47.5%</text>
+
+  <!-- Camel vs SPAD: 62.9% (507.3), 35.2% (379.9), 54.4% (468.2) -->
+  <line class="row-guide" x1="218" y1="164" x2="678" y2="164" />
+  <text class="label" x="24" y="168">Camel vs SPAD</text>
+  <line class="span" x1="379.9" y1="164" x2="507.3" y2="164" />
+  <circle class="m-pass2" cx="507.3" cy="164" r="4.5" />
+  <polygon class="m-pass3" points="379.9,158.5 385.4,164 379.9,169.5 374.4,164" />
+  <circle class="m-pass4" cx="468.2" cy="164" r="5.2" />
+  <text class="final-val" x="736" y="168" text-anchor="end">54.4%</text>
+
+  <!-- Fokker vs SPAD: 39.0% (397.4), 71.9% (548.7), 47.4% (436.0) -->
+  <line class="row-guide" x1="218" y1="190" x2="678" y2="190" />
+  <text class="label" x="24" y="194">Fokker vs SPAD</text>
+  <line class="span" x1="397.4" y1="190" x2="548.7" y2="190" />
+  <circle class="m-pass2" cx="397.4" cy="190" r="4.5" />
+  <polygon class="m-pass3" points="548.7,184.5 554.2,190 548.7,195.5 543.2,190" />
+  <circle class="m-pass4" cx="436.0" cy="190" r="5.2" />
+  <text class="final-val" x="736" y="194" text-anchor="end">47.4%</text>
+
+  <line class="divider" x1="24" y1="206" x2="736" y2="206" />
+
+  <!-- WWII -->
+  <text class="era" x="24" y="222">WWII</text>
+
+  <!-- Spitfire vs Mustang: 39.9% (401.5), 77.2% (573.1), 53.6% (464.6) -->
+  <line class="row-guide" x1="218" y1="240" x2="678" y2="240" />
+  <text class="label" x="24" y="244">Spitfire vs Mustang</text>
+  <line class="span" x1="401.5" y1="240" x2="573.1" y2="240" />
+  <circle class="m-pass2" cx="401.5" cy="240" r="4.5" />
+  <polygon class="m-pass3" points="573.1,234.5 578.6,240 573.1,245.5 567.6,240" />
+  <circle class="m-pass4" cx="464.6" cy="240" r="5.2" />
+  <text class="final-val" x="736" y="244" text-anchor="end">53.6%</text>
+
+  <!-- Spitfire vs Thunderbolt: 66.7% (524.8), 83.1% (600.3), 50.7% (451.2) -->
+  <line class="row-guide" x1="218" y1="266" x2="678" y2="266" />
+  <text class="label" x="24" y="270">Spitfire vs Thunderbolt</text>
+  <line class="span" x1="451.2" y1="266" x2="600.3" y2="266" />
+  <circle class="m-pass2" cx="524.8" cy="266" r="4.5" />
+  <polygon class="m-pass3" points="600.3,260.5 605.8,266 600.3,271.5 594.8,266" />
+  <circle class="m-pass4" cx="451.2" cy="266" r="5.2" />
+  <text class="final-val" x="736" y="270" text-anchor="end">50.7%</text>
+
+  <!-- Mustang vs Thunderbolt: 30.8% (359.7), 62.6% (506.0), 55.3% (472.4) -->
+  <line class="row-guide" x1="218" y1="292" x2="678" y2="292" />
+  <text class="label" x="24" y="296">Mustang vs Thunderbolt</text>
+  <line class="span" x1="359.7" y1="292" x2="506.0" y2="292" />
+  <circle class="m-pass2" cx="359.7" cy="292" r="4.5" />
+  <polygon class="m-pass3" points="506.0,286.5 511.5,292 506.0,297.5 500.5,292" />
+  <circle class="m-pass4" cx="472.4" cy="292" r="5.2" />
+  <text class="final-val" x="736" y="296" text-anchor="end">55.3%</text>
+
+  <line class="divider" x1="24" y1="308" x2="736" y2="308" />
+
+  <!-- JETS -->
+  <text class="era" x="24" y="324">JETS</text>
+
+  <!-- Sabre vs MiG-21: 70.9% (544.1), 61.8% (502.3), 54.3% (467.8) -->
+  <line class="row-guide" x1="218" y1="342" x2="678" y2="342" />
+  <text class="label" x="24" y="346">Sabre vs MiG-21</text>
+  <line class="span" x1="467.8" y1="342" x2="544.1" y2="342" />
+  <circle class="m-pass2" cx="544.1" cy="342" r="4.5" />
+  <polygon class="m-pass3" points="502.3,336.5 507.8,342 502.3,347.5 496.8,342" />
+  <circle class="m-pass4" cx="467.8" cy="342" r="5.2" />
+  <text class="final-val" x="736" y="346" text-anchor="end">54.3%</text>
+
+  <!-- Sabre vs Phantom: 36.6% (386.4), 77.1% (572.7), 49.5% (445.7) -->
+  <line class="row-guide" x1="218" y1="368" x2="678" y2="368" />
+  <text class="label" x="24" y="372">Sabre vs Phantom</text>
+  <line class="span" x1="386.4" y1="368" x2="572.7" y2="368" />
+  <circle class="m-pass2" cx="386.4" cy="368" r="4.5" />
+  <polygon class="m-pass3" points="572.7,362.5 578.2,368 572.7,373.5 567.2,368" />
+  <circle class="m-pass4" cx="445.7" cy="368" r="5.2" />
+  <text class="final-val" x="736" y="372" text-anchor="end">49.5%</text>
+
+  <!-- MiG-21 vs Phantom: 63.5% (510.1), 82.5% (597.5), 53.3% (463.2) -->
+  <line class="row-guide" x1="218" y1="394" x2="678" y2="394" />
+  <text class="label" x="24" y="398">MiG-21 vs Phantom</text>
+  <line class="span" x1="463.2" y1="394" x2="597.5" y2="394" />
+  <circle class="m-pass2" cx="510.1" cy="394" r="4.5" />
+  <polygon class="m-pass3" points="597.5,388.5 603.0,394 597.5,399.5 592.0,394" />
+  <circle class="m-pass4" cx="463.2" cy="394" r="5.2" />
+  <text class="final-val" x="736" y="398" text-anchor="end">53.3%</text>
+
+  <!-- Bottom axis -->
+  <line class="divider" x1="218" y1="412" x2="678" y2="412" />
+  <text class="axis" x="218" y="430" text-anchor="middle">0%</text>
+  <text class="axis" x="333" y="430" text-anchor="middle">25%</text>
+  <text class="axis" x="448" y="430" text-anchor="middle">50%</text>
+  <text class="axis" x="563" y="430" text-anchor="middle">75%</text>
+  <text class="axis" x="678" y="430" text-anchor="middle">100%</text>
+</svg>

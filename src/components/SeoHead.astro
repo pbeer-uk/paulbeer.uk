@@ -9,6 +9,8 @@ export interface Props {
   canonicalUrl: string;
   ogType?: 'website' | 'article' | 'profile';
   ogImage?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
   ogImageAlt?: string;
   noindex?: boolean;
   publishedTime?: Date;
@@ -25,6 +27,8 @@ const {
   canonicalUrl,
   ogType = 'website',
   ogImage = SITE.ogImage,
+  ogImageWidth,
+  ogImageHeight,
   ogImageAlt = SITE.ogImageAlt,
   noindex = false,
   publishedTime,
@@ -37,6 +41,8 @@ const {
 
 const absoluteOgImage = new URL(ogImage, SITE.url).toString();
 const isDefaultOgImage = ogImage === SITE.ogImage;
+const resolvedOgImageWidth = ogImageWidth ?? (isDefaultOgImage ? 1200 : undefined);
+const resolvedOgImageHeight = ogImageHeight ?? (isDefaultOgImage ? 630 : undefined);
 const authorProfileUrl = `${SITE.url}/about/`;
 ---
 
@@ -80,8 +86,8 @@ const authorProfileUrl = `${SITE.url}/about/`;
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonicalUrl} />
 <meta property="og:image" content={absoluteOgImage} />
-{isDefaultOgImage && <meta property="og:image:width" content="1200" />}
-{isDefaultOgImage && <meta property="og:image:height" content="630" />}
+{resolvedOgImageWidth && <meta property="og:image:width" content={String(resolvedOgImageWidth)} />}
+{resolvedOgImageHeight && <meta property="og:image:height" content={String(resolvedOgImageHeight)} />}
 <meta property="og:image:alt" content={ogImageAlt} />
 
 {

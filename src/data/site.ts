@@ -19,7 +19,7 @@ export const SITE = {
   holdingMode: false,
   title: 'Paul Beer',
   description:
-    'Notes and experiments with AI and the web - side projects, search experiments and what I learnt along the way.',
+    'Notes and experiments with AI and the web - side projects, search experiments and notes on how they went.',
   author: {
     name: 'Paul Beer',
     role: 'Head of Technical SEO & MarTech',
@@ -39,8 +39,7 @@ export const SITE = {
 
 export const NAV_ITEMS: readonly NavItem[] = [
   { label: 'About', href: '/about/' },
-  // Re-enable Lab once Lab projects are published:
-  // { label: 'Lab', href: '/lab/' },
+  { label: 'Lab', href: '/lab/' },
   { label: 'Notes', href: '/notes/' },
 ] as const;
 

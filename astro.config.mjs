@@ -161,7 +161,7 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      filter: (page) => !page.endsWith('/404/') && !/\.md$/i.test(page),
+      filter: (page) => !page.endsWith('/404/') && !page.endsWith('/play/') && !/\.md$/i.test(page),
       serialize(item) {
         const lastmod = frontmatterLastmodMap.get(item.url);
         if (lastmod) {

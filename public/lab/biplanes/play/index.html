@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, follow" />
+  <title>Biplanes - Play - Paul Beer</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('biplanes-theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Arcade HUD -->
+    <header class="hud-bar" aria-label="Game status">
+      <div class="hud-player hud-p1">
+        <div class="player-badge p1-badge">P1</div>
+        <div class="player-meta">
+          <div class="player-title-row">
+            <span class="player-name" id="p1-label">RED BARON</span>
+            <span class="pad-pill hidden" id="p1-pad" title="Controller connected">PAD</span>
+          </div>
+          <div class="hp-row">
+            <div class="hp-pips" id="p1-hp" aria-label="Player 1 health">
+              <span class="pip active"></span>
+              <span class="pip active"></span>
+              <span class="pip active"></span>
+            </div>
+            <div class="buff-pills" id="p1-buffs"></div>
+          </div>
+        </div>
+        <div class="score-box" id="p1-score">0</div>
+      </div>
+
+      <div class="hud-center">
+        <div class="game-title-mini">BIPLANES</div>
+        <div class="match-goal" id="match-goal-label">FIRST TO 5</div>
+        <div class="weather-pill" id="weather-pill" title="Current Weather">☀ CLEAR</div>
+        <div class="hud-actions">
+          <button type="button" class="icon-btn" id="btn-mute" title="Toggle Sound (M)" aria-label="Toggle Sound">
+            <span id="mute-icon">♪</span>
+          </button>
+          <button type="button" class="icon-btn" id="btn-pause" title="Pause (P)" aria-label="Pause Game">
+            ❚❚
+          </button>
+        </div>
+      </div>
+
+      <div class="hud-player hud-p2">
+        <div class="score-box" id="p2-score">0</div>
+        <div class="player-meta right">
+          <div class="player-title-row right">
+            <span class="pad-pill hidden" id="p2-pad" title="Controller connected">PAD</span>
+            <span class="player-name" id="p2-label">ACE AI</span>
+          </div>
+          <div class="hp-row right">
+            <div class="buff-pills right" id="p2-buffs"></div>
+            <div class="hp-pips right" id="p2-hp" aria-label="Player 2 health">
+              <span class="pip active"></span>
+              <span class="pip active"></span>
+              <span class="pip active"></span>
+            </div>
+          </div>
+        </div>
+        <div class="player-badge p2-badge" id="p2-badge">AI</div>
+      </div>
+    </header>
+
+    <!-- Main Game Stage -->
+    <main class="stage-wrap">
+      <canvas id="game-canvas" width="1200" height="680"></canvas>
+
+      <!-- Start / Main Menu Overlay -->
+      <section class="overlay" id="menu-overlay">
+        <div class="card menu-card">
+          <div class="menu-header">
+            <h1 class="hero-title">Biplanes</h1>
+            <div class="theme-switch" id="theme-switch" role="group" aria-label="Color theme">
+              <button type="button" class="theme-btn" data-theme-value="light" aria-pressed="false">Light</button>
+              <button type="button" class="theme-btn" data-theme-value="dark" aria-pressed="false">Dark</button>
+            </div>
+          </div>
+
+          <div class="option-row mode-row">
+            <div class="option-group">
+              <label class="option-label">Game Mode</label>
+              <div class="segmented" id="mode-select">
+                <button type="button" class="seg-btn" data-value="training">Training</button>
+                <button type="button" class="seg-btn active" data-value="1p">Solo vs AI</button>
+                <button type="button" class="seg-btn" data-value="2p">2P Local</button>
+              </div>
+            </div>
+
+            <div class="option-group" id="difficulty-group">
+              <label class="option-label">AI Difficulty</label>
+              <div class="segmented" id="difficulty-select">
+                <button type="button" class="seg-btn" data-value="beginner">Beginner</button>
+                <button type="button" class="seg-btn" data-value="cadet">Cadet</button>
+                <button type="button" class="seg-btn active" data-value="ace">Ace</button>
+                <button type="button" class="seg-btn" data-value="baron">Baron</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="option-row">
+            <div class="option-group">
+              <label class="option-label">Era</label>
+              <div class="segmented" id="era-select">
+                <button type="button" class="seg-btn active" data-value="wwi">WWI</button>
+                <button type="button" class="seg-btn" data-value="wwii">WWII</button>
+                <button type="button" class="seg-btn" data-value="jets">Jets</button>
+                <button type="button" class="seg-btn" data-value="mixed">Mixed</button>
+              </div>
+            </div>
+            <div class="option-group">
+              <label class="option-label">Arena Map</label>
+              <div class="segmented" id="map-select">
+                <button type="button" class="seg-btn active" data-value="valley">Valley</button>
+                <button type="button" class="seg-btn" data-value="carriers">Carriers</button>
+                <button type="button" class="seg-btn" data-value="canyon">Canyon</button>
+                <button type="button" class="seg-btn" data-value="alpine">Alpine</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="option-row loadout-row">
+            <div class="loadout-box p1-loadout">
+              <div class="loadout-head">Player 1 Loadout</div>
+              <div class="cycler" data-player="0" data-kind="plane">
+                <button type="button" class="cyc-btn" data-dir="-1" aria-label="Previous P1 plane">◀</button>
+                <div class="cyc-mid">
+                  <div class="cyc-title" id="p1-plane-name">Sopwith Camel</div>
+                  <div class="cyc-sub" id="p1-plane-role">Balanced Biplane • 3 HP</div>
+                </div>
+                <button type="button" class="cyc-btn" data-dir="1" aria-label="Next P1 plane">▶</button>
+              </div>
+              <div class="cycler" data-player="0" data-kind="pilot">
+                <button type="button" class="cyc-btn" data-dir="-1" aria-label="Previous P1 pilot">◀</button>
+                <div class="cyc-mid">
+                  <div class="cyc-title" id="p1-pilot-name">The Baron</div>
+                  <div class="cyc-sub" id="p1-pilot-perk">+15% Turn Rate</div>
+                </div>
+                <button type="button" class="cyc-btn" data-dir="1" aria-label="Next P1 pilot">▶</button>
+              </div>
+            </div>
+
+            <div class="loadout-box p2-loadout" id="p2-loadout-box">
+              <div class="loadout-head" id="p2-loadout-head">Opponent Loadout</div>
+              <div class="cycler" data-player="1" data-kind="plane">
+                <button type="button" class="cyc-btn" data-dir="-1" aria-label="Previous P2 plane">◀</button>
+                <div class="cyc-mid">
+                  <div class="cyc-title" id="p2-plane-name">Sopwith Camel</div>
+                  <div class="cyc-sub" id="p2-plane-role">Balanced Biplane • 3 HP</div>
+                </div>
+                <button type="button" class="cyc-btn" data-dir="1" aria-label="Next P2 plane">▶</button>
+              </div>
+              <div class="cycler" data-player="1" data-kind="pilot">
+                <button type="button" class="cyc-btn" data-dir="-1" aria-label="Previous P2 pilot">◀</button>
+                <div class="cyc-mid">
+                  <div class="cyc-title" id="p2-pilot-name">The Baron</div>
+                  <div class="cyc-sub" id="p2-pilot-perk">+15% Turn Rate</div>
+                </div>
+                <button type="button" class="cyc-btn" data-dir="1" aria-label="Next P2 pilot">▶</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="option-group">
+            <label class="option-label">Weather</label>
+            <div class="segmented" id="weather-select">
+              <button type="button" class="seg-btn active" data-value="clear">Clear</button>
+              <button type="button" class="seg-btn" data-value="windy">Windy</button>
+              <button type="button" class="seg-btn" data-value="storm">Storm</button>
+              <button type="button" class="seg-btn" data-value="fog">Fog</button>
+              <button type="button" class="seg-btn" data-value="dynamic">Dynamic</button>
+            </div>
+          </div>
+
+          <div class="option-row triple-row">
+            <div class="option-group">
+              <label class="option-label">Target</label>
+              <div class="segmented" id="target-select">
+                <button type="button" class="seg-btn active" data-value="5">5</button>
+                <button type="button" class="seg-btn" data-value="10">10</button>
+                <button type="button" class="seg-btn" data-value="0">∞</button>
+              </div>
+            </div>
+            <div class="option-group">
+              <label class="option-label">Power-Ups</label>
+              <div class="segmented" id="powerups-select">
+                <button type="button" class="seg-btn active" data-value="on">On</button>
+                <button type="button" class="seg-btn" data-value="off">Off</button>
+              </div>
+            </div>
+            <div class="option-group">
+              <label class="option-label">Parachutes</label>
+              <div class="segmented" id="parachutes-select">
+                <button type="button" class="seg-btn active" data-value="on">On</button>
+                <button type="button" class="seg-btn" data-value="off">Off</button>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="primary-btn" id="btn-start">TAKE OFF</button>
+
+          <div class="controls-grid" id="controls-preview">
+            <div class="control-col p1-col">
+              <div class="col-title">Player 1 (Crimson)</div>
+              <div class="key-row"><kbd>A</kbd> / <kbd>D</kbd> <span>or</span> <kbd>◀</kbd> / <kbd>▶</kbd> <span class="desc">Steer / Loop</span></div>
+              <div class="key-row"><kbd>W</kbd> / <kbd>S</kbd> <span>or</span> <kbd>▲</kbd> / <kbd>▼</kbd> <span class="desc">Throttle / Brake</span></div>
+              <div class="key-row"><kbd>Space</kbd> <span>or</span> <kbd>F</kbd> <span class="desc">Machine Gun</span></div>
+            </div>
+            <div class="control-col p2-col" id="p2-controls-card">
+              <div class="col-title" id="p2-controls-title">Player 2 (Cobalt — 2P Mode)</div>
+              <div class="key-row"><kbd>◀</kbd> / <kbd>▶</kbd> <span class="desc">Steer / Loop</span></div>
+              <div class="key-row"><kbd>▲</kbd> / <kbd>▼</kbd> <span class="desc">Throttle / Brake</span></div>
+              <div class="key-row"><kbd>Enter</kbd> <span>or</span> <kbd>/</kbd> <span class="desc">Machine Gun</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pause Overlay -->
+      <section class="overlay hidden" id="pause-overlay">
+        <div class="card compact-card">
+          <div class="ribbon">PAUSED</div>
+          <h2>Flight paused</h2>
+          <p class="muted">Press <kbd>P</kbd> or <kbd>Esc</kbd> to resume</p>
+          <div class="btn-stack">
+            <button type="button" class="primary-btn" id="btn-resume">RESUME FLIGHT</button>
+            <button type="button" class="secondary-btn" id="btn-restart-pause">RESTART MATCH</button>
+            <button type="button" class="ghost-btn" id="btn-menu-pause">MAIN MENU</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Game Over Overlay -->
+      <section class="overlay hidden" id="gameover-overlay">
+        <div class="card compact-card">
+          <div class="ribbon" id="winner-ribbon">VICTORY</div>
+          <h2 id="winner-title">RED BARON WINS!</h2>
+          <p class="final-score" id="final-score-text">5 — 2</p>
+          <div class="btn-stack">
+            <button type="button" class="primary-btn" id="btn-play-again">FLY AGAIN</button>
+            <button type="button" class="secondary-btn" id="btn-menu-gameover">MAIN MENU</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-strip">
+      <div class="footer-nav">
+        <a href="/" class="footer-brand" aria-label="paulbeer.uk" title="paulbeer.uk">
+          <svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true">
+            <rect x="2" y="4" width="4" height="24" fill="var(--color-accent)" />
+            <text x="9.5" y="21.5" font-family="Inter Variable, ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600" letter-spacing="-0.6" fill="currentColor">pb</text>
+          </svg>
+        </a>
+        <a href="/lab/biplanes/" class="back-to-lab">&larr; Back to Lab page</a>
+      </div>
+      <div class="footer-shortcuts">
+        <span><kbd>P</kbd> Pause</span>
+        <span><kbd>M</kbd> Sound</span>
+        <span><kbd>R</kbd> Quick Restart</span>
+        <span>Gamepad supported · Fire while falling to pop chute · Land on enemy wing to hijack!</span>
+      </div>
+    </footer>
+  </div>
+
+  <script defer src="src/constants.js"></script>
+  <script defer src="src/aircraft.js"></script>
+  <script defer src="src/audio.js"></script>
+  <script defer src="src/gamepad.js"></script>
+  <script defer src="src/maps.js"></script>
+  <script defer src="src/entities.js"></script>
+  <script defer src="src/ai.js"></script>
+  <script defer src="src/weather.js"></script>
+  <script defer src="src/hud.js"></script>
+  <script defer src="src/specials.js"></script>
+  <script defer src="src/render_world.js"></script>
+  <script defer src="src/render_entities.js"></script>
+  <script defer src="src/renderer.js"></script>
+  <script defer src="src/combat.js"></script>
+  <script defer src="src/game.js"></script>
+</body>
+</html>
