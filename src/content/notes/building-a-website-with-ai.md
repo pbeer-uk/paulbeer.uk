@@ -80,12 +80,12 @@ Caching needs care so browsers aren't served Markdown by mistake. The Worker onl
 
 | Route | Uncompressed HTML | Uncompressed Markdown | Payload reduction |
 | :--- | ---: | ---: | ---: |
-| Homepage (`/`) | 31.9 KB | 749 B (188 tokens) | ~97.6% |
-| About (`/about/`) | 31.4 KB | 2.1 KB (522 tokens) | ~93.4% |
-| Notes index (`/notes/`) | 31.2 KB | 922 B (231 tokens) | ~97.0% |
-| Lab index (`/lab/`) | 30.8 KB | 693 B (174 tokens) | ~97.8% |
+| Homepage (`/`) | 31.9 KB | 739 B (185 tokens) | ~97.7% |
+| About (`/about/`) | 31.5 KB | 2.1 KB (522 tokens) | ~93.4% |
+| Notes index (`/notes/`) | 31.3 KB | 957 B (240 tokens) | ~96.9% |
+| Lab index (`/lab/`) | 30.9 KB | 693 B (174 tokens) | ~97.8% |
 | Lab page (`/lab/biplanes/`) | 35.5 KB | 3.2 KB (807 tokens) | ~90.9% |
-| Note page (`/notes/biplanes/`) | 40.5 KB | 7.6 KB (1,899 tokens) | ~81.2% |
+| Note page (`/notes/biplanes/`) | 40.4 KB | 7.6 KB (1,899 tokens) | ~81.2% |
 
 I'll track negotiated `text/markdown` responses and direct `.md` requests by user-agent in Cloudflare's edge HTTP request logs. As a precaution, both the static `.md` files (via `_headers`) and the Worker's Markdown responses return an HTTP `Link` canonical header pointing to the HTML URL. I chose that over `X-Robots-Tag: noindex` so any signals to the `.md` versions consolidate on the HTML page. Once the site has been live for a few months, I'll have data on whether crawlers or coding tools use the Markdown routes and whether they cause any indexing issues.
 
