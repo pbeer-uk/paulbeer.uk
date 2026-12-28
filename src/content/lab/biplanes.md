@@ -2,7 +2,7 @@
 title: Biplanes
 description: An Amiga-inspired 2D dogfighting game for desktop browsers, with nine planes across three eras, four arenas, four AI tiers and local two-player.
 status: active
-pubDate: 2026-12-21
+pubDate: 2026-12-27
 stack:
   - Vanilla JavaScript
   - HTML5 Canvas
